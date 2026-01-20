@@ -1,13 +1,12 @@
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
 header{
+  top: 42px;
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
+  z-index: 2;
 }
+
 .headerContainer {
   width: 100vw;
   padding: 20px 40px;
@@ -39,7 +38,7 @@ header{
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
-  color: #999;
+  color: #000000;
   letter-spacing: 1px;
   transition: color 0.2s ease;
 }

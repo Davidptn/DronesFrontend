@@ -39,11 +39,11 @@ body {
 
 .heroEllipse {
     position: absolute;
-    width: 1773px; 
+    width: 1772px; 
     height: 835px; 
     left: 50%;
     transform: translateX(-50%);
-    top: 555px; 
+    top: 600px; 
     z-index: 1; 
     pointer-events: none;
     border-radius: 50%;

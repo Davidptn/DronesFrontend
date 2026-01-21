@@ -1,1 +1,1 @@
-export { AboutUsPage } from './AboutUs'
+export { AboutUsPage } from './AboutUsPage'

@@ -1,9 +1,7 @@
 import { useParams } from "react-router-dom"
 import { useEffect } from "react"
 import styles from './aboutUs.module.css'
-import buildingImg from './assets/building-image.png';
-import officeImg from './assets/office-image.png';
-import teamImg from './assets/team-image.png';
+import { ICONS } from "../../shared";
 
 export function AboutUsPage() {
     const {id} = useParams<{id: string}>()
@@ -24,7 +22,7 @@ export function AboutUsPage() {
                 З 2022 року ми спеціалізуємось на постачанні дронів і тепловізорів для професійного, цивільного та волонтерського використання.
               </p>
               <div className={styles.imageWrapper}>
-                <img src={buildingImg} alt="1" className={styles.image} />
+                <img src={ICONS.buildingImg} alt="1" className={styles.image} />
               </div>
             </section>
 
@@ -38,13 +36,13 @@ export function AboutUsPage() {
                 </p>
               </div>
               <div className={styles.imageContent}>
-                <img src={teamImg} alt="2" className={styles.image} />
+                <img src={ICONS.teamImg} alt="2" className={styles.image} />
               </div>
             </section>
             
             <section className={`${styles.rowSection}`}>
               <div className={styles.imageContent}>
-                <img src={officeImg} alt="3" className={styles.image} />
+                <img src={ICONS.officeImg} alt="3" className={styles.image} />
               </div>
               <div className={styles.textContent}>
                 <h2 className={styles.sectionTitle}>КОМАНДА, ЯКІЙ МОЖНА ДОВІРЯТИ</h2>

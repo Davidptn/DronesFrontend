@@ -11,7 +11,7 @@ export function AppRoutes() {
 				<Route path="/" element={<Layout />}>
                 	<Route path="user/me/:id" element={<UserMePage />} />
 					<Route path="about" element={<AboutUsPage />} />
-					<Route path="home" element={<HomePage />} />
+					<Route path="" element={<HomePage />} />
 				</Route>
 			</Routes>
 		</BrowserRouter>

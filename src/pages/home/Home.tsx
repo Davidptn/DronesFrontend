@@ -1,24 +1,11 @@
-import { useParams } from "react-router-dom";
-import { useEffect } from "react";
 import styles from './home.module.css';
-
-import mainDrone from './assets/path_to_main_drone.png';
-import miniDrone from './assets/path_to_mini_drone.png';
+import { ICONS } from "../../shared";
 
 export function HomePage() {
-    const { id } = useParams<{ id: string }>();
-    const userId = Number(id);
-
-    useEffect(() => {
-        if (isNaN(userId)) {
-            // navigate("/")
-        }
-    }, [userId]);
-
     return (
         <div className={styles.container}>
             <div className={styles.heroImageSpan}>
-                <img src={mainDrone} alt="Main Drone" className={styles.heroImage} />
+                <img src={ICONS.mainDrone} alt="Main Drone" className={styles.heroImage} />
             </div>
             <section className={styles.hero}>
                 <div className={styles.heroEllipse}></div>
@@ -48,7 +35,7 @@ export function HomePage() {
                     <h2 className={styles.sectionTitle}>НОВЕ НА САЙТІ</h2>
                     <div className={styles.newGrid}>
                         <div className={`${styles.newCard} ${styles.cardYellow}`}>
-                            <img src={miniDrone} alt="DJI Mini 4K" />
+                            <img src={ICONS.miniDrone} alt="DJI Mini 4K" />
                             <h3>DJI Mini 4K</h3>
                             <p>Easy-To-Use Mini Camera Drone</p>
                             <div className={styles.cardFooter}>
@@ -57,7 +44,7 @@ export function HomePage() {
                             </div>
                         </div>
                         <div className={`${styles.newCard} ${styles.cardGreen}`}>
-                            <img src={miniDrone} alt="DJI Mini 4Pro" />
+                            <img src={ICONS.miniDrone} alt="DJI Mini 4Pro" />
                             <h3>DJI Mini 4Pro</h3>
                             <p>Easy-To-Use Mini Camera Drone</p>
                             <div className={styles.cardFooter}>
@@ -66,7 +53,7 @@ export function HomePage() {
                             </div>
                         </div>
                         <div className={`${styles.newCard} ${styles.cardBlue}`}>
-                            <img src={miniDrone} alt="DJI Mini 4K" />
+                            <img src={ICONS.miniDrone} alt="DJI Mini 4K" />
                             <h3>DJI Mini 4K</h3>
                             <p>Easy-To-Use Mini Camera Drone</p>
                             <div className={styles.cardFooter}>
@@ -82,7 +69,7 @@ export function HomePage() {
                     <div className={styles.catalogGrid}>
                         {[1, 2, 3, 4].map((item) => (
                             <div key={item} className={styles.catalogItem}>
-                                <img src={miniDrone} alt="Drone" />
+                                <img src={ICONS.miniDrone} alt="Drone" />
                                 <h4>DJI Mini 4K</h4>
                                 <p className={styles.price}>29 900 ₴</p>
                             </div>

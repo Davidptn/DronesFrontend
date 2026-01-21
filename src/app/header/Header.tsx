@@ -2,8 +2,6 @@ import styles from "./header.module.css";
 import { ICONS } from "../../shared";
 import { Link, NavLink, useParams } from "react-router-dom";
 
-import logo from "./assets/Vector.png"
-
 export function Header() {
 	return (
 	<header className={styles.header}>
@@ -21,8 +19,8 @@ export function Header() {
     	    </nav>
 
     	    <div className={styles.logoContainer}>
-    	      <Link to="/home" className={styles.logoText}>
-				<img src={logo} alt="logo" />
+    	      <Link to="/" className={styles.logoText}>
+				<img src={ICONS.logo} alt="logo" />
 			  </Link>
     	    </div>
 

@@ -4,6 +4,7 @@ import { ReactComponent as ProfileOnHover } from "../assets/svg/profileOnHover.s
 import { ReactComponent as Cart } from "../assets/svg/cart.svg";
 import { ReactComponent as CartOnHover } from "../assets/svg/cartOnHover.svg";
 import { ReactComponent as BigDrone } from "../assets/svg/bigDrone.svg";
+import { ReactComponent as RightArrow } from "../assets/svg/rightArrow.svg";
 
 export const ICONS = {
 	HeaderLogo,
@@ -11,5 +12,6 @@ export const ICONS = {
 	Cart,
 	ProfileOnHover,
 	CartOnHover,
-	BigDrone
+	BigDrone,
+	RightArrow
 };

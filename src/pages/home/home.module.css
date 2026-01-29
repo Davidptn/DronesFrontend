@@ -67,12 +67,24 @@
     top: 65.217vh;
     left: -12.083vw;
 }
+.whiteSpace{
+    display: flex;
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    top: 120vh;
+    background-color: #fff;
+    z-index: -1;
+    transform: translateX(-50%);
+}
 .aboutUsBlock{
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     position: absolute;
     top: 133.131vh;
-    left: 53.349vw;
+    transform: translateX(-49%);
     gap: 2.820vh;
 }
 .aboutUsBlock > h3{
@@ -82,4 +94,44 @@
     font-size: 5.17vh;
     color: #CDD5DD;
     line-height: 100%;
+}
+.aboutUsBlock > span{
+    font-weight: 400;
+    font-size: 1.88vh;
+    color: #0C122A;
+    text-align: center;
+}
+.aboutUsBlock > a{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    height: fit-content;
+    border: 0.176vh solid #0C122A;
+    border-radius: 50vw;
+    padding: 2.115vh 2.777vw;
+    gap: 1.111vw;
+}
+.aboutUsBlock > a > svg{
+    width: 1,666vw;
+    height: 2.82vh;
+}
+.aboutUsBlock > a > p{
+    font-weight: 700;
+    font-size: 1.645vh;
+    letter-spacing: 9%;
+    color: #0C122A;
+}
+.newOnSite{
+    position: absolute;
+    font-weight: 900;
+    font-size: 5.17vh;
+    letter-spacing: 3%;
+    text-align: center;
+    color: #CDD5DD;
+    width: 36.944vw;
+    height: 5.875vh;
+    top: 179.182vh;
+    transform: translateX(-50%);
 }

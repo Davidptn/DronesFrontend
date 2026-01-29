@@ -1,0 +1,85 @@
+.heading{
+    position: absolute;
+    top: 26.674vh;
+    left: 15.763vw;
+    display: flex;
+    flex-direction: column;
+    gap: 2.820vh;
+    width: 68.472vw;
+    height: 19.271vh;
+}
+.headingText{
+    font-weight: 900;
+    font-size: 7.168vh;
+    letter-spacing: 3%;
+    line-height: 100%;
+    text-align: center;
+    color: #fff;   
+}
+.BigDrone{
+    position: absolute;
+    top: 16.587vh;
+    transform: translateX(-52%) translateY(2%);
+    width: 56.364vw;
+    height: 95.376vh;
+}
+.toCatalog{
+    position: absolute;
+    width: 20.833vw;
+    height: 13.983vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    top: 86.016vh;
+    left: 72.291vw;
+}
+.toCatalog span{
+    color: #0C122A;
+    font-size: 1.88vh;
+    letter-spacing: 0%;
+    line-height: 100%;
+    font-weight: 400;
+}
+.toCatalog a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 13.055vw;
+    height: 6.11vh;
+    padding: 2.115vh 2,777vw;
+    letter-spacing: 9%;
+    font-size: 1.645vh;
+    font-weight: 700;
+    color: #fff;
+    line-height: 100%;
+    border-radius: 50vw;
+    background-color: #0C122A;
+    cursor: pointer;
+}
+.whiteEllipse{
+    display: flex;
+    position: absolute;
+    width: 123.125vw;
+    height: 98.15vh;
+    background-color: #fff;
+    border-radius: 50%;
+    z-index: -1;
+    top: 65.217vh;
+    left: -12.083vw;
+}
+.aboutUsBlock{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 133.131vh;
+    left: 53.349vw;
+    gap: 2.820vh;
+}
+.aboutUsBlock > h3{
+    font-weight: 900;
+    letter-spacing: 3%;
+    text-align: center;
+    font-size: 5.17vh;
+    color: #CDD5DD;
+    line-height: 100%;
+}

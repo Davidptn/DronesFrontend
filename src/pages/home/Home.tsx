@@ -32,7 +32,7 @@ export function HomePage() {
 				<div className={styles.firstNewCardContent}>
 					<div className={styles.firstNewCardTextBlock}>
 						<p className={styles.firstNewCardTextTitle}>
-							DJI MINI 4K
+							DJI Mini 4K
 						</p>
 						<span className={styles.firstNewCardTextDesc} >
 							Easy-To-Use Mini Camera Drone
@@ -57,7 +57,7 @@ export function HomePage() {
 				<div className={styles.secondNewCardContent}>
 					<div className={styles.secondNewCardTextBlock}>
 						<p className={styles.secondNewCardTextTitle}>
-							DJI MINI 4K
+							DJI Mini 4K
 						</p>
 						<span className={styles.secondNewCardTextDesc} >
 							Easy-To-Use Mini Camera Drone
@@ -82,7 +82,7 @@ export function HomePage() {
 				<div className={styles.thirdNewCardContent}>
 					<div className={styles.thirdNewCardTextBlock}>
 						<p className={styles.thirdNewCardTextTitle}>
-							DJI MINI 4Pro
+							DJI Mini 4Pro
 						</p>
 						<span className={styles.thirdNewCardTextDesc} >
 							Easy-To-Use Mini Camera Drone
@@ -99,6 +99,52 @@ export function HomePage() {
 					</div>
 				</div>
 			</div>
+		</div>
+		<div className={styles.CatalogBlock}>
+			<h3>
+				КАТАЛОГ
+			</h3>
+			<div className={styles.catalogProducts}>
+				<Link to='/products/1' className={styles.catalogProduct}>
+					<img src="https://www-cdn.djiits.com/cms/uploads/ae5d8b9987be8d5ecdeb5d502a1e887c.png"/>
+					<div className={styles.catalogProductText}>
+						<p>DJI Mini 4K</p>
+						<div className={styles.catalogProductPricing}>
+							<p>29 900$</p>
+						</div>
+					</div>
+				</Link>
+				<Link to='/products/1' className={styles.catalogProduct}>
+					<img src="https://www-cdn.djiits.com/cms/uploads/ae5d8b9987be8d5ecdeb5d502a1e887c.png"/>
+					<div className={styles.catalogProductText}>
+						<p>DJI Mini 4K</p>
+						<div className={styles.catalogProductPricing}>
+							<p>29 900$</p>
+						</div>
+					</div>
+				</Link>
+				<Link to='/products/1' className={styles.catalogProduct}>
+					<img src="https://www-cdn.djiits.com/cms/uploads/ae5d8b9987be8d5ecdeb5d502a1e887c.png"/>
+					<div className={styles.catalogProductText}>
+						<p>DJI Mini 4K</p>
+						<div className={styles.catalogProductPricing}>
+							<p>29 900$</p>
+						</div>
+					</div>
+				</Link>
+				<Link to='/products/1' className={styles.catalogProduct}>
+					<img src="https://www-cdn.djiits.com/cms/uploads/ae5d8b9987be8d5ecdeb5d502a1e887c.png"/>
+					<div className={styles.catalogProductText}>
+						<p>DJI Mini 4K</p>
+						<div className={styles.catalogProductPricing}>
+							<p>29 900$</p>
+						</div>
+					</div>
+				</Link>
+			</div>
+			<button className='' >
+
+			</button>
 		</div>
 	</main>
 	)

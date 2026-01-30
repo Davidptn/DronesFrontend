@@ -71,7 +71,7 @@
     display: flex;
     position: absolute;
     width: 100vw;
-    height: 100vh;
+    height: 250vh;
     top: 120vh;
     background-color: #fff;
     z-index: -1;
@@ -205,6 +205,7 @@
     flex-direction: column;
     justify-content: end;
     align-items: center;
+    border-radius: 1.175vh;
     background: linear-gradient(to top, #F5BE4F, transparent);
 }
 .gradientOfSecondNewCard{
@@ -214,6 +215,7 @@
     flex-direction: column;
     justify-content: end;
     align-items: center;
+    border-radius: 1.175vh;
     background: linear-gradient(to top, #1A271B, transparent);
 }
 .gradientOfThirdNewCard{
@@ -223,6 +225,7 @@
     flex-direction: column;
     justify-content: end;
     align-items: center;
+    border-radius: 1.175vh;
     background: linear-gradient(to top, #4F94A4, transparent);
 }
 .firstNewCardContent,
@@ -278,7 +281,7 @@
 .secondNewCardToBuyPrice,
 .firstNewCardToBuyPrice{
     font-weight: 500;
-    font-size: 0.972vh;
+    font-size: 1.692vh;
     color: #fff;
     height: fit-content;
     width: fit-content;
@@ -314,4 +317,73 @@
     width: 1.111vw;
     height: 1.88vh;
     fill: #fff;
+}
+.CatalogBlock{
+    position: absolute;
+    top: 273.385vh;
+    width: 94.444vw;
+    height: fit-content;
+    min-height: 65.922vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4.7vh;
+    left: 2.777vw;
+}
+.CatalogBlock > h3 {
+    width: 36.944vw;
+    height: 5.875vh;
+    color: #CDD5DD;
+    text-align: center;
+    letter-spacing: 3%;
+    font-size: 5.17vh;
+    font-weight: 900;
+}
+.catalogProducts{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    row-gap: 2.82vh;
+    column-gap: 1.666vw;
+}
+.catalogProduct{
+    display: flex;
+    flex-direction: column;
+    gap: 3.055vh;
+    padding: 1.645vh 0.972vw;
+    width: 22.361vw;
+    height: fit-content;
+    min-height: 42.655vh;
+}
+.catalogProduct > img{
+    width: 20.416vw;
+    height: 26.204vh;
+    object-fit: cover;
+}
+.catalogProductText{
+    display: flex;
+    flex-direction: column;
+    gap: 1.88vh;
+    width: 20.416vw;
+    height: fit-content;
+    min-height: 10.105vh;
+}
+.catalogProductText > p{
+    color: #0C122A;
+    letter-spacing: 0%;
+    line-height: 100%;
+    font-size: 2.820vh;
+    font-weight: 500;
+    width: 16.666vw;
+    height: 6.345vh;
+}
+.catalogProductPricing{
+    width: 16.666vw;
+    height: fit-content;
+    min-height: 1.88;
+    font-size: 1.645vh;
+    color: #0C122A;
+    font-weight: 500;
+    line-height: 100%;
+
 }

@@ -387,3 +387,25 @@
     line-height: 100%;
 
 }
+.toCatalogButton{
+    width: 16.458vw;
+    height: 7.050vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1.111vw;
+    padding: 2.115vh 2.777vw;
+    background-color: #0C122A;
+    border-radius: 50vw;
+}
+.toCatalogButton > svg{
+    width: 1.666vw;
+    height: 2.820vh;
+}
+.toCatalogButton > p{
+    color: #fff;
+    letter-spacing: 9%;
+    font-size: 1.645vh;
+    font-weight: 700;
+}

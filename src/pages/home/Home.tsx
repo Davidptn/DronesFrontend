@@ -142,9 +142,10 @@ export function HomePage() {
 					</div>
 				</Link>
 			</div>
-			<button className='' >
-
-			</button>
+			<Link className={styles.toCatalogButton} to='/catalog' >
+				<p>ДИВИТИСЬ ВСІ</p>
+				<ICONS.WhiteRightArrow/>
+			</Link>
 		</div>
 	</main>
 	)

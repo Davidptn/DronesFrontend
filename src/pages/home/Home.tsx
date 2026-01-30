@@ -146,6 +146,7 @@ export function HomePage() {
 				<p>ДИВИТИСЬ ВСІ</p>
 				<ICONS.WhiteRightArrow/>
 			</Link>
+			
 		</div>
 	</main>
 	)

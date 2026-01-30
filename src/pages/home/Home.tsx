@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ICONS } from '../../shared'
+import { ICONS, IMAGES } from '../../shared'
 import styles from './home.module.css'
 
 export function HomePage() {
@@ -11,8 +11,7 @@ export function HomePage() {
 		</div>
 		<ICONS.BigDrone className={styles.BigDrone} />
 		<div className={styles.toCatalog}>
-			<span>Передові технології в одному місці.<br/> 
-Обирай найкраще для найважливішого.</span>
+			<span>Передові технології в одному місці.<br/> Обирай найкраще для найважливішого.</span>
 			<Link to='/catalog'>ДО КАТАЛОГУ</Link>
 		</div>
 		<div className={styles.whiteEllipse}/>
@@ -26,6 +25,23 @@ export function HomePage() {
 			</Link>
 		</div>
 		<h3 className={styles.newOnSite} >НОВЕ НА САЙТІ</h3>
+
+		<img className={styles.firstNewCardImage} src={IMAGES.firstNewDrone} alt="first image of new" />
+		<div className={styles.firstNewCard}>
+			<div className={styles.gradientOfFirstNewCard}>
+
+			</div>
+		</div>
+		
+		<img className={styles.secondNewCardImage} src={IMAGES.secondNewDrone} alt="second image of new" />
+		<div className={styles.secondNewCard}>
+			
+		</div>
+		
+		<img className={styles.thirdNewCardImage} src={IMAGES.thirdNewDrone} alt="third image of new" />
+		<div className={styles.thirdNewCard}>
+			
+		</div>
 	</main>
 	)
 }

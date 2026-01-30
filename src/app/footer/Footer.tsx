@@ -22,6 +22,17 @@ export function Footer() {
 					</div>
 				</div>
 				<ICONS.BigDronesFooter className={styles.bigDroness} />
+				<div className={styles.footerBar}>
+					<Link to='/catalog'>КАТАЛОГ</Link>
+					<Link to='/about'>ПРО НАС</Link>
+					<Link to='/contacts'>КОНТАКТИ</Link>
+					<Link to='/cart'>КОШИК</Link>
+					<Link to='/profile'>КАБІНЕТ</Link>
+				</div>
+				<div className={styles.underLine}>
+					<div className={styles.Line}></div>
+					<p>© 2025 Drones Всі права захищені.</p>
+				</div>
 			</div>
 		</footer>
 	);

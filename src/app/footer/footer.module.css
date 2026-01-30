@@ -62,3 +62,42 @@ footer{
     top: 34.24vh;
     left: 18.421vw;
 }
+.footerBar{
+    position: absolute;
+    top: 69.565vh;
+    left: 33.229vw;
+    width: 33.541vw;
+    height: 2.115vh;
+    display: flex;
+    flex-direction: row;
+    gap: 1.875vw;
+}
+.footerBar > a{
+    color: #0C122A;
+    font-size: 1.88vh;
+    font-weight: 500;
+    letter-spacing: 9%;
+}
+.underLine{
+    width: 92.847vw;
+    height: 4.935vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.82vh;
+    position: absolute;
+    top: 87.896vh;
+    left: 3.579vh;
+}
+.underLine > p{
+    color: #9EA0AA;
+    font-weight: 400;
+    font-size: 1.88vh;
+}
+.Line{
+    display: block;
+    width: 92.847vw;
+    height: 2vh;
+    background-color: #F4F4F4;
+}

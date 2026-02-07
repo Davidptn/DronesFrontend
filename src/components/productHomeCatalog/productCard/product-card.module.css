@@ -1,0 +1,41 @@
+.catalogProduct{
+    display: flex;
+    flex-direction: column;
+    gap: 3.055vh;
+    padding: 1.645vh 0.972vw;
+    width: 22.361vw;
+    height: fit-content;
+    min-height: 42.655vh;
+}
+.catalogProduct > img{
+    width: 20.416vw;
+    height: 26.204vh;
+    object-fit: cover;
+}
+.catalogProductText{
+    display: flex;
+    flex-direction: column;
+    gap: 1.88vh;
+    width: 20.416vw;
+    height: fit-content;
+    min-height: 10.105vh;
+}
+.catalogProductText > p{
+    color: #0C122A;
+    letter-spacing: 0%;
+    line-height: 100%;
+    font-size: 2.820vh;
+    font-weight: 500;
+    width: 16.666vw;
+    height: 6.345vh;
+}
+.catalogProductPricing{
+    width: 16.666vw;
+    height: fit-content;
+    min-height: 1.88;
+    font-size: 1.645vh;
+    color: #0C122A;
+    font-weight: 500;
+    line-height: 100%;
+
+}

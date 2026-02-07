@@ -1,1 +1,1 @@
-export {};
+export { ProductList } from "./productHomeCatalog/productList/productList";

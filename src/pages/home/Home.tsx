@@ -1,8 +1,22 @@
 import { Link } from 'react-router-dom'
 import { ICONS, IMAGES } from '../../shared'
 import styles from './home.module.css'
+import { ProductList } from '../../components'
+import { useGetProducts } from '../../hooks'
+import { useEffect } from 'react'
 
 export function HomePage() {
+	const {products, isLoading, error} = useGetProducts()
+	
+	console.log(products)
+
+    if (isLoading) {
+        return <div>Loading.....</div>
+    }
+    if (error) {
+        return <div>Error occured. {error}</div>
+    }
+	
 	return (
 	<>
 		<div className={styles.heading}>
@@ -105,42 +119,7 @@ export function HomePage() {
 				КАТАЛОГ
 			</h3>
 			<div className={styles.catalogProducts}>
-				<Link to='/products/1' className={styles.catalogProduct}>
-					<img src="https://www-cdn.djiits.com/cms/uploads/ae5d8b9987be8d5ecdeb5d502a1e887c.png"/>
-					<div className={styles.catalogProductText}>
-						<p>DJI Mini 4K</p>
-						<div className={styles.catalogProductPricing}>
-							<p>29 900$</p>
-						</div>
-					</div>
-				</Link>
-				<Link to='/products/1' className={styles.catalogProduct}>
-					<img src="https://www-cdn.djiits.com/cms/uploads/ae5d8b9987be8d5ecdeb5d502a1e887c.png"/>
-					<div className={styles.catalogProductText}>
-						<p>DJI Mini 4K</p>
-						<div className={styles.catalogProductPricing}>
-							<p>29 900$</p>
-						</div>
-					</div>
-				</Link>
-				<Link to='/products/1' className={styles.catalogProduct}>
-					<img src="https://www-cdn.djiits.com/cms/uploads/ae5d8b9987be8d5ecdeb5d502a1e887c.png"/>
-					<div className={styles.catalogProductText}>
-						<p>DJI Mini 4K</p>
-						<div className={styles.catalogProductPricing}>
-							<p>29 900$</p>
-						</div>
-					</div>
-				</Link>
-				<Link to='/products/1' className={styles.catalogProduct}>
-					<img src="https://www-cdn.djiits.com/cms/uploads/ae5d8b9987be8d5ecdeb5d502a1e887c.png"/>
-					<div className={styles.catalogProductText}>
-						<p>DJI Mini 4K</p>
-						<div className={styles.catalogProductPricing}>
-							<p>29 900$</p>
-						</div>
-					</div>
-				</Link>
+				{<ProductList filteredProducts={products.data.products} />}
 			</div>
 			<Link className={styles.toCatalogButton} to='/catalog' >
 				<p>ДИВИТИСЬ ВСІ</p>

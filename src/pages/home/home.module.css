@@ -1,7 +1,6 @@
 .heading{
-    position: absolute;
-    top: 26.674vh;
-    left: 15.763vw;
+    margin-top: 26.674vh;
+    margin-left: 15.763vw;
     display: flex;
     flex-direction: column;
     gap: 2.820vh;
@@ -17,9 +16,7 @@
     color: #fff;   
 }
 .BigDrone{
-    position: absolute;
-    top: 16.587vh;
-    transform: translateX(-52%) translateY(2%);
+    transform: translateX(37.1%) translateY(-25.9%) scale(110%);
     width: 56.364vw;
     height: 95.376vh;
 }
@@ -69,13 +66,11 @@
 }
 .whiteSpace{
     display: flex;
-    position: absolute;
     width: 100vw;
-    height: 241.091vh;
-    top: 120vh;
+    height: 218.180vh;
+
     background-color: #fff;
     z-index: -1;
-    transform: translateX(-50%);
 }
 .aboutUsBlock{
     display: flex;
@@ -83,8 +78,12 @@
     justify-content: center;
     align-items: center;
     position: absolute;
+    height: fit-content;
+    width: fit-content;
+    min-width: 36.944vw;
     top: 133.131vh;
-    transform: translateX(-49%);
+    left: 31.527vw;
+    transform: translateY(-30%);
     gap: 2.820vh;
 }
 .aboutUsBlock > h3{
@@ -133,7 +132,8 @@
     width: 36.944vw;
     height: 5.875vh;
     top: 179.182vh;
-    transform: translateX(-50%);
+    left: 31.527vw;
+    
 }
 .firstNewCard{
     position: absolute;
@@ -321,6 +321,7 @@
 .CatalogBlock{
     position: absolute;
     top: 273.385vh;
+    left: 2.777vw;
     width: 94.444vw;
     height: fit-content;
     min-height: 65.922vh;
@@ -328,7 +329,7 @@
     flex-direction: column;
     align-items: center;
     gap: 4.7vh;
-    left: 2.777vw;
+    z-index: 100;
 }
 .CatalogBlock > h3 {
     width: 36.944vw;

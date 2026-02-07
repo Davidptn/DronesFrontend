@@ -1,10 +1,10 @@
 footer{
-    position: absolute;
+    position: relative;
     width: 100vw;
-    height: 100vh;
+    height: fit-content;
     display: flex;
     flex-direction: column;
-    top: 360.399vh;   
+    transform: translateX(50%);
 }
 .insideFooter{
     position: relative;
@@ -19,7 +19,7 @@ footer{
     transform: translateX(-50%) translateY(-65%);
     width: 123.125vw;
     height: 98.149vh;
-    z-index: -2;
+    z-index: -1000000;
     border-radius: 50%;
     background-color: #fff;
 }

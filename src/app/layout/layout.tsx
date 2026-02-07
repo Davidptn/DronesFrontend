@@ -1,13 +1,16 @@
 import { Outlet } from "react-router-dom";
 import { Footer } from "../footer";
 import { Header } from "../header";
+import { Main } from "../main";
 
 export function Layout() {
 	return (
 		<>
 			<Header />
-			<Outlet />
-			<Footer />
+			<Main>
+				<Outlet/>
+			</Main>
+			<Footer/>
 		</>
 	);
 }

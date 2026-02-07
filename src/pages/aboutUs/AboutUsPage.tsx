@@ -22,7 +22,7 @@ export function AboutUsPage() {
 			<div className={styles.secondContainer}>
 				<img src={IMAGES.aboutUsThird} alt="Interior image" />
 				<div className={styles.secondTextContainer}>
-					<p>КОМАНДА,<br/> ЯКІЙ МОЖНА ДОВІРЯТИ</p>
+					<p>КОМАНДА, ЯКІЙ МОЖНА<br/> ДОВІРЯТИ</p>
 					<span>Ми — не просто магазин. Ми — фахівці, які самі працюють із цією технікою й <br/>консультують з досвіду. Засновники проєкту — волонтери, військові та IT-<br/>спеціалісти, які об'єднали зусилля задля важливої справи.</span>
 				</div>
 			</div>

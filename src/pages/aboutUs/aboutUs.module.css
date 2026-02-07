@@ -64,7 +64,8 @@
 }
 .secondTextContainer{
     width: 46.388vw;
-    height: 17.508vh;
+    height: fit-content;
+    min-height: 17.508vh;
     display: flex;
     flex-direction: column;
     gap: 5.287vh;
@@ -75,7 +76,8 @@
     font-size: 5.17vh;
     letter-spacing: 3%;
     width: 46.388vw;
-    height: 5.875vh;
+    height: fit-content;
+    min-height: 5.875vh;
 }
 .secondTextContainer > span{
     font-weight: 400;

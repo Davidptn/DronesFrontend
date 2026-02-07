@@ -4,7 +4,7 @@ import styles from './home.module.css'
 
 export function HomePage() {
 	return (
-	<main>
+	<>
 		<div className={styles.heading}>
 			<p className={styles.headingText}>ТЕХНОЛОГІЇ</p>
 			<p className={styles.headingText}>ЯКІ ЗМІНЮЮТЬ РЕАЛЬНІСТЬ</p>
@@ -148,6 +148,6 @@ export function HomePage() {
 			</Link>
 			
 		</div>
-	</main>
+	</>
 	)
 }

@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import styles from './product.module.css';
 import { HREF } from '../../shared/api/config';
 import { isBlock } from 'typescript';
+import { ICONS } from "../../shared";
 
 interface IDetail {
   id: number;
@@ -126,12 +127,22 @@ export function ProductPage() {
                     <img src={mainImage} alt={product.name} className={styles.priceCardImage} />
                     <span className={styles.priceValue}>
                         <p className={styles.priceCardTitle}>{product.name}</p>
-                        <h1>{product.price.toLocaleString()} ₴</h1>
+                        <span className={styles.countedPrice}>
+                            <p className={product.discount ? styles.discountedPrice : styles.price}>{product.price.toLocaleString()} ₴</p>
+                            {product.discount && (
+                                <p className={styles.discount}>{product.price - product.discount} ₴</p>
+                            )}
+                        </span>
                     </span>
                 </div>
-                <button className={styles.buyButton}>
-                    Замовити
-                </button>
+                <div>
+                    <div>
+                        <ICONS.Cart />
+                    </div>
+                    <button className={styles.buyButton}>
+                        Замовити
+                    </button>
+                </div>
             </div>
             <section className={styles.hero}>
                 <h1 className={styles.title}>{product.name}</h1>

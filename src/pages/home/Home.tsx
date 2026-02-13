@@ -2,20 +2,20 @@ import { Link } from 'react-router-dom'
 import { ICONS, IMAGES } from '../../shared'
 import styles from './home.module.css'
 import { ProductList } from '../../components'
-import { useGetProducts } from '../../hooks'
+// import { useGetProducts } from '../../hooks'
 import { useEffect } from 'react'
 
 export function HomePage() {
-	const {products, isLoading, error} = useGetProducts()
+	// const {products, isLoading, error} = useGetProducts()
 	
-	console.log(products)
+	// console.log(products)
 
-    if (isLoading) {
-        return <div>Loading.....</div>
-    }
-    if (error) {
-        return <div>Error occured. {error}</div>
-    }
+    // if (isLoading) {
+    //     return <div>Loading.....</div>
+    // }
+    // if (error) {
+    //     return <div>Error occured. {error}</div>
+    // }
 	
 	return (
 	<>
@@ -119,7 +119,7 @@ export function HomePage() {
 				КАТАЛОГ
 			</h3>
 			<div className={styles.catalogProducts}>
-				{<ProductList filteredProducts={products.data.products} />}
+				{/* {<ProductList filteredProducts={products.data.products} />} */}
 			</div>
 			<Link className={styles.toCatalogButton} to='/catalog' >
 				<p>ДИВИТИСЬ ВСІ</p>

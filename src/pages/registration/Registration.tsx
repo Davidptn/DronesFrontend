@@ -1,7 +1,7 @@
-import styles from "./login.module.css";
+import styles from "./registration.module.css";
 import { ICONS, IMAGES } from "../../shared";
 
-export function Registration() {
+export function RegistrationPage() {
 	return (
 		<div className={styles.container}>
             

@@ -1,1 +1,1 @@
-export { Registration } from './Registration'
+export { RegistrationPage } from './Registration'

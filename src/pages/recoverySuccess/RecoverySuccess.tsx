@@ -1,4 +1,4 @@
-import styles from "./login.module.css";
+import styles from "./recovery-success.module.css";
 import { ICONS, IMAGES } from "../../shared";
 
 export function RecoverySuccessPage() {

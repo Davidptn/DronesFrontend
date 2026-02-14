@@ -38,7 +38,7 @@ interface IProduct {
 
 export function ProductPage() {
     const { id } = useParams<{ id: string }>();
-    const [product, setProduct] = useState<IProduct | null>(null);
+    const [product,setProduct] = useState<IProduct | null>(null);
     const [similar, setSimilar] = useState<IProduct[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -114,6 +114,26 @@ export function ProductPage() {
                 <div className={styles.heroEllipse}></div>
             </section>
 
+            <div className={styles.videoBlock}>
+                <div>
+                    <h1>ВОЛОДИТЕ КОЖНИМ КУТОМ</h1>
+                    <p>
+                        Представляємо висококласну систему з трьома камерами, де кожна об'єктив має свій перископ, створечний знімальний зображення - від ширококутних пейзажів до детальних телефото-знімків крупним планом. Усі три камери оснащені функцією Dual Native ISO Fusion, яка бездоганно поєднує перехідні високі і низькі значення ISO для захоплення приголомшливих деталей, навіть при номінальному освітленні. Деталей, яких ніколи не було видно досі, і динамічного традіційного рівнів.
+                    </p>
+                    <p>
+                        Крім того, ви можете розкрити свій творчий потенціал завдяки можливостям зйомки в форматі RAW з високою роздільною здатністю (до 5 кадрів), а також таким функціям, як «Вільний панорамний» та «Фокусування на об'єкті», які доступні на всіх камерах.
+                    </p>
+                </div>
+                <div className={styles.videoWrapper}>
+                    <iframe 
+                        src="https://www.youtube.com/embed/_yO0fliT0Q4" 
+                        title="Introducing DJI Mavic 3 Pro" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowFullScreen
+                    ></iframe>
+                </div>
+            </div>
+
             <div className={styles.contentBody}>
                 {product.blocks?.map((block) => {
                     const isTechBlock = block.techDetails && block.techDetails.length > 0;
@@ -157,7 +177,7 @@ export function ProductPage() {
             </div>
 
             <section className={styles.similarSection}>
-                <h2 className={styles.similarTitle}>СХОЖІ ТОВАРИ</h2>
+                {/* <h2 className={styles.similarTitle}>СХОЖІ ТОВАРИ</h2>
                 <div className={styles.similarGrid}>
                     {similar.map(item => (
                         <div key={item.id} className={styles.itemCard}>
@@ -175,7 +195,7 @@ export function ProductPage() {
                         </div>
                     ))}
                 </div>
-                <button className={styles.viewAllBtn}>ДИВИТИСЬ ВСІ</button>
+                <button className={styles.viewAllBtn}>ДИВИТИСЬ ВСІ</button> */}
             </section>
         </div>
     );

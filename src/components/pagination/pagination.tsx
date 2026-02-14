@@ -28,7 +28,6 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
             ))}
         </div>
 
-        {/* Кнопка Вперед */}
         <button 
             className={styles.nextButton}
             onClick={() => onPageChange(currentPage + 1)}

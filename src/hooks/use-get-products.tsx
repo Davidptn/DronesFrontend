@@ -11,7 +11,7 @@ export interface ProductGetAllSuccessResponse {
 
 interface UseGetProductsContract {
     isLoading: boolean;
-    products: Product[] | null; // Упростил для удобства использования в компоненте
+    products: Product[] | null;
     error: string | null;
 }
 
@@ -26,7 +26,6 @@ export function useGetProducts(limit: string = "20", take: string = "20"): UseGe
                 setIsLoading(true);
                 setError(null);
 
-                // Используем переданные лимиты, а не хардкод
                 const response = await fetch(`${HREF}/products?limit=${limit}&take=${take}`, {
                     method: "GET",
                     headers: { "Content-Type": "application/json" },
@@ -35,7 +34,7 @@ export function useGetProducts(limit: string = "20", take: string = "20"): UseGe
                 if (!response.ok) throw new Error("Ошибка при загрузке данных");
 
                 const result: ProductGetAllSuccessResponse = await response.json();
-                setProducts(result.data.products); // Сохраняем сразу массив продуктов
+                setProducts(result.data.products);
             } catch (err) {
                 console.error(err);
                 if (err instanceof Error) setError(err.message);
@@ -44,7 +43,7 @@ export function useGetProducts(limit: string = "20", take: string = "20"): UseGe
             }
         }
         getProducts();
-    }, [limit, take]); // Теперь хук реагирует на изменение лимитов
+    }, [limit, take]);
 
     return { products, isLoading, error };
 }

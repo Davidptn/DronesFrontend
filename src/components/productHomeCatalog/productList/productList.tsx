@@ -3,7 +3,6 @@ import { ProductCard } from "../productCard";
 import { ProductListProps } from "./product-list.types";
 
 export function ProductList({ filteredProducts }: ProductListProps) {
-    console.log("ПРИШЛО С БЭКА:", filteredProducts);
     return (
         <div className={styles.container}>
         {filteredProducts.map(product => (

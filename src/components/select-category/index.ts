@@ -1,1 +1,1 @@
-export { SelectCategory } from "./selectСategory
+export { SelectCategory } from "./selectСategory"

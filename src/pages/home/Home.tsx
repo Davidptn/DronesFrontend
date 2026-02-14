@@ -6,7 +6,7 @@ import { useGetProducts } from '../../hooks'
 import { useEffect } from 'react'
 
 export function HomePage() {
-	const {products, isLoading, error} = useGetProducts()
+	const { products, isLoading, error } = useGetProducts("4", "4");
 	
 	console.log(products)
 
@@ -119,7 +119,11 @@ export function HomePage() {
 				КАТАЛОГ
 			</h3>
 			<div className={styles.catalogProducts}>
-				{<ProductList filteredProducts={products.data.products} />}
+				{products && products.length === 0 ? (
+						<p>Товарів не знайдено</p>
+					)	 : (
+						<ProductList filteredProducts={products || []} />
+				)}
 			</div>
 			<Link className={styles.toCatalogButton} to='/catalog' >
 				<p>ДИВИТИСЬ ВСІ</p>

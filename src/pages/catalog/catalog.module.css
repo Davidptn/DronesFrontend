@@ -1,0 +1,87 @@
+.catalogPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; 
+    padding: 10vw 5vw;
+    width: 100%;
+    height: 320.19vh;
+    background-color: white;
+    position: relative;
+}
+
+.allProducts{
+    background-color: #E7E7EA;
+    font-size: 1.2vw;
+}
+
+.dronesProducts, .thermalProducts{
+    background-color: white;
+}
+
+.catalogCategories button {
+    width: 4vw;
+    height: 4vw; 
+    border-radius: 50%;
+    border: 0.07vw solid #cacacb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.catalogCategories {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start; 
+    gap: 1.5vw;
+    position: absolute;
+    top: 38.4vh;
+    left: 5vw;                
+    transform: none;          
+}
+
+.catalogCategories button:hover {
+    border-color: #a8a8a8;
+    box-shadow: 0 0.1vw 0.4vw rgba(0,0,0,0.05);
+}
+
+
+.catalogPageHeading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.88vh;
+    width: 100%;
+    height: fit-content;
+    min-height: 10.105vh;
+    color: #CDD5DD;
+    font-weight: 1000;
+    font-size:3vw;
+}
+.pagination {
+    display: flex;
+    position: absolute;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    height: fit-content;
+    bottom: 5vh;
+    padding-right: 5vw;
+    top: auto; 
+}
+
+.productList{
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    top: 52vh;
+    height: fit-content;
+    width: 100vw;
+    align-items: center;
+}

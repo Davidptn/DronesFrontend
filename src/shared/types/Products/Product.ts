@@ -10,5 +10,5 @@ export interface Product {
         title: string,
         image: string
     };
-    image: string
+    imageUrl: string
 }

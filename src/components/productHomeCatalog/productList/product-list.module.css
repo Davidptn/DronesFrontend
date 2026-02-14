@@ -1,0 +1,8 @@
+.container {
+    display: grid;
+    grid-template-columns: repeat(4, 18vw); 
+    gap: 7vw; 
+    width: 95vw; 
+    justify-content: center;
+    padding-bottom: 5vh;
+}

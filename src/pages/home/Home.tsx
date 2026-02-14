@@ -2,20 +2,13 @@ import { Link } from 'react-router-dom'
 import { ICONS, IMAGES } from '../../shared'
 import styles from './home.module.css'
 import { ProductList } from '../../components'
-// import { useGetProducts } from '../../hooks'
+import { useGetProducts } from '../../hooks'
 import { useEffect } from 'react'
 
 export function HomePage() {
-	// const {products, isLoading, error} = useGetProducts()
+	const {products, isLoading, error} = useGetProducts()
 	
-	// console.log(products)
-
-    // if (isLoading) {
-    //     return <div>Loading.....</div>
-    // }
-    // if (error) {
-    //     return <div>Error occured. {error}</div>
-    // }
+	console.log(products)
 	
 	return (
 	<>
@@ -119,13 +112,17 @@ export function HomePage() {
 				КАТАЛОГ
 			</h3>
 			<div className={styles.catalogProducts}>
-				{/* {<ProductList filteredProducts={products.data.products} />} */}
+				{
+					isLoading ? <p>Products are loading, please wait</p> : <></>
+				}
+				{
+					error ? <p>Error when trying to get products. Please try again later</p> : <ProductList filteredProducts={products} />
+				}
 			</div>
 			<Link className={styles.toCatalogButton} to='/catalog' >
 				<p>ДИВИТИСЬ ВСІ</p>
 				<ICONS.WhiteRightArrow/>
 			</Link>
-			
 		</div>
 	</>
 	)

@@ -2,10 +2,12 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./layout";
 import { AuthLayout } from "./auth-layout";
 import { AboutUsPage, HomePage, LoginPage, NotFoundPage, RecoveryCodePage, RecoveryPage, RecoverySuccessPage, RegistrationPage } from "../pages";
+import { ScrollToTop } from "./scrollToTop";
 
 export function AppRoutes() {
 	return (
 		<BrowserRouter>
+			<ScrollToTop></ScrollToTop>
 			<Routes>
 				<Route path="/auth" element={<AuthLayout />}>
 					<Route path="login" element={<LoginPage />} />

@@ -14,7 +14,7 @@ export function AppRoutes() {
 					<Route path="registration" element={<RegistrationPage />} />
 					<Route path="registration/success" element={<RegistrationPage />} />
 					<Route path="recovery" element={<RecoveryPage />} />
-					<Route path="recovery:code" element={<RecoveryCodePage />} />
+					<Route path="recovery/:code" element={<RecoveryCodePage />} />
 					<Route path="recovery/success" element={<RecoverySuccessPage />} />
 				</Route>
 				<Route path="/" element={<Layout />}>

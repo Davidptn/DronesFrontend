@@ -12,7 +12,7 @@ export function AuthMain(props: AuthMainProps) {
 	const { children } = props;
     
 	return (
-		<main className={styles.main}>
+		<main className={styles.amain}>
 		
 			<div className={styles.heading}>
 				<p className={styles.headingText}>ТЕХНОЛОГІЇ</p>

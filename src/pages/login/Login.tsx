@@ -8,21 +8,21 @@ import { useState } from "react";
 export function LoginPage() {
 	const { register , handleSubmit, formState, setError } = useForm<LoginFormState>()
 	const [eye, setEye] = useState(false)
-	const [login, {isLoading, error}] = useLogin()
+	// const [login, {isLoading, error}] = useLogin()
 
-	async function onLoginSubmit(data: LoginFormState) {
+	// async function onLoginSubmit(data: LoginFormState) {
 
-        console.log("Form was submitted")
+    //     console.log("Form was submitted")
         
-		const responseData = await login(data)
+	// 	const responseData = await login(data)
         
-		if ("error" in responseData && responseData.error) {
-        	setError('root', {message: error ?? "Server Errror"})
-        } else if ("token" in responseData) {
-            // setToken(responseData.token)
-            localStorage.setItem('token', responseData.token)
-        }
-    }
+	// 	if ("error" in responseData && responseData.error) {
+    //     	setError('root', {message: error ?? "Server Errror"})
+    //     } else if ("token" in responseData) {
+    //         // setToken(responseData.token)
+    //         localStorage.setItem('token', responseData.token)
+    //     }
+    // }
     // useEffect( () => {
     //     if (!error) return
     //     setError('root', {message: error})
@@ -37,7 +37,7 @@ export function LoginPage() {
             <div className={styles.modalHeader}>
 				<Link to={'/auth/registration'}> <span>Авторизація /</span> Реєстрація</Link>
 			</div>
-			<form className={styles.modalBody} onSubmit={handleSubmit(onLoginSubmit)}>
+			<form className={styles.modalBody} > {/* onSubmit={handleSubmit(onLoginSubmit)} */}
 				<div className={styles.modalFields}>
 
 					<div className={styles.modalField}>
@@ -69,7 +69,7 @@ export function LoginPage() {
 					{rootError && <p className={styles.error}>{rootError.message}</p>}
 				</div>
 				<div className={styles.modalButtons} >
-					<Link to={"/home"} className={styles.modalCancel}><span>СКАСУВАТИ</span></Link>
+					<Link to={"/"} className={styles.modalCancel}><span>СКАСУВАТИ</span></Link>
 					<button type="submit" className={styles.modalLogin}><span>УВІЙТИ</span></button>
 				</div>
 			</form>

@@ -6,9 +6,11 @@ import { ICONS } from "../../shared";
 export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
     const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
+    if (totalPages <= 1) return null;
+
     return (
         <div className={styles.Pagination}>
-        <button 
+        <button
             className={styles.prevButton}
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage === 1}
@@ -21,14 +23,16 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
             <button
                 key={page}
                 onClick={() => onPageChange(page)}
-                className={`${styles.pageButton} ${currentPage === page ? styles.active : ""}`}
+                className={`${styles.pageButton} ${
+                currentPage === page ? styles.active : ""
+                }`}
             >
                 {page}
             </button>
             ))}
         </div>
 
-        <button 
+        <button
             className={styles.nextButton}
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage === totalPages}

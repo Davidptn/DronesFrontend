@@ -7,6 +7,7 @@ footer{
     transform: translateX(50%);
 }
 .insideFooter{
+    z-index: 1000;
     position: relative;
     transform: translateX(-50%);
     width: 100vw;
@@ -24,6 +25,7 @@ footer{
     background-color: #fff;
 }
 .cifry{
+    z-index: 1000;
     position: absolute;
     top: 10.223vh;
     left: 22.256vw;
@@ -34,10 +36,12 @@ footer{
     height: 13.631vh;
 }
 .cifry > div{
+    z-index: 1000;
     width: fit-content;
     height: fit-content;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 5.64vh;
 }
 .prst{
@@ -65,11 +69,11 @@ footer{
 .footerBar{
     position: absolute;
     top: 69.565vh;
-    left: 33.229vw;
-    width: 33.541vw;
+    width: 100vw;
     height: 2.115vh;
     display: flex;
     flex-direction: row;
+    justify-content: center;
     gap: 1.875vw;
 }
 .footerBar > a{
@@ -79,8 +83,8 @@ footer{
     letter-spacing: 9%;
 }
 .underLine{
-    width: 92.847vw;
-    height: 4.935vh;
+    width: 100vw;
+    height: fit-content;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -88,7 +92,6 @@ footer{
     gap: 2.82vh;
     position: absolute;
     top: 87.896vh;
-    left: 3.579vh;
 }
 .underLine > p{
     color: #9EA0AA;
@@ -96,8 +99,8 @@ footer{
     font-size: 1.88vh;
 }
 .Line{
-    display: block;
+    display: flex;
     width: 92.847vw;
-    height: 2vh;
+    height: 0.117vh;
     background-color: #F4F4F4;
 }

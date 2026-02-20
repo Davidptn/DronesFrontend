@@ -1,3 +1,5 @@
+import { Category } from "../Categories/Category";
+
 export interface Product {
     id: number,
     discount: number | null;

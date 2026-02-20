@@ -1,4 +1,4 @@
 export interface SelectCategoryProps {
-    selectedCategory: "All" | number;
-    setSelectedCategory: (value: "All" | number) => void
+    selectedCategory: 'all' | number
+    setSelectedCategory: (value: 'all' | number) => void
 }

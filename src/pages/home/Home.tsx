@@ -3,19 +3,16 @@ import { ICONS, IMAGES } from '../../shared'
 import styles from './home.module.css'
 import { ProductList } from '../../components'
 import { useGetProducts } from '../../hooks'
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 
 export function HomePage() {
-	const { products, isLoading, error } = useGetProducts("4", "4");
+	const { products, isLoading, error } = useGetProducts();
+
+	const latestProducts = useMemo(() => {
+    return products ? products.slice(0, 4) : [];
+	}, [products]);
 	
 	console.log(products)
-
-    if (isLoading) {
-        return <div>Loading.....</div>
-    }
-    if (error) {
-        return <div>Error occured. {error}</div>
-    }
 	
 	return (
 	<>
@@ -119,17 +116,17 @@ export function HomePage() {
 				КАТАЛОГ
 			</h3>
 			<div className={styles.catalogProducts}>
-				{products && products.length === 0 ? (
-						<p>Товарів не знайдено</p>
-					)	 : (
-						<ProductList filteredProducts={products || []} />
-				)}
+				{
+					isLoading ? <p>Products are loading, please wait</p> : <></>
+				}
+				{
+					error ? <p>Error when trying to get products. Please try again later</p> : <ProductList filteredProducts={latestProducts} />
+				}
 			</div>
 			<Link className={styles.toCatalogButton} to='/catalog' >
 				<p>ДИВИТИСЬ ВСІ</p>
 				<ICONS.WhiteRightArrow/>
 			</Link>
-			
 		</div>
 	</>
 	)

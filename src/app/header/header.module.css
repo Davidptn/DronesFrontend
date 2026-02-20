@@ -12,7 +12,7 @@
   background-color: rgb(255 255 255 / 50%);
   border-radius: 50vh;
   border: 0.101vh solid #e4e4e7;
-  z-index: 100;
+  z-index: 100000000000;
 }
 .header > a{
   width: fit-content;

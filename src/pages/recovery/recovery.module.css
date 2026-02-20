@@ -1,0 +1,9 @@
+.container{
+    width: 31.041vw;
+    height: fit-content;
+    min-height: 41.480vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: calc(0.347vw + 0.587vh);
+    background-color: #fff;
+}

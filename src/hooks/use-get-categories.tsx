@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Category } from "../shared/types"
-import { HREF } from "../shared/api";
+import { HREF } from "../shared/api"
 
 interface UseGetCategoriesContract {
     isLoading: boolean
@@ -8,16 +8,13 @@ interface UseGetCategoriesContract {
     error: string | null
 }
 
-export function useGetCategories(): UseGetCategoriesContract{
+export function useGetCategories(): UseGetCategoriesContract {
     const [categories, setCategories] = useState<Category[]>([])
     const [isLoading, setIsLoading] = useState<boolean>(false)
     const [error, setError] = useState<string | null>(null)
     
-    useEffect( () => {
+    useEffect(() => {
         async function getCategories() {
-            // fetch - позволяет отправить запрос, принимает 2 параметра:
-            //  url - ссылка(строка)
-            // конфигурация запроса(метод, заголовки...)
             try {
                 setIsLoading(true)
                 const response = await fetch(`${HREF}/categories`, {
@@ -26,9 +23,12 @@ export function useGetCategories(): UseGetCategoriesContract{
                         "Content-Type": "application/json"
                     },
                 })
-                const data: Category[] = await response.json()
 
+                const json = await response.json()
+                
+                const data = json?.data?.categories || []
                 setCategories(data)
+
             } catch (error) {
                 console.error(error)
                 if (error instanceof Error) {
@@ -41,5 +41,5 @@ export function useGetCategories(): UseGetCategoriesContract{
         getCategories()
     }, [])
 
-    return {categories, isLoading, error}
+    return { categories, isLoading, error }
 }

@@ -3,11 +3,13 @@ import { ICONS, IMAGES } from "../../shared";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { RecoveryCodeFormState } from "./recovery-code.types";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export function RecoveryCodePage() {
 	const { register , handleSubmit, formState, setError } = useForm<RecoveryCodeFormState>()
 	
+	const navigate = useNavigate();
+
 	const [fEye, setfEye] = useState(false)
 	const [sEye, setsEye] = useState(false)
 
@@ -19,6 +21,7 @@ export function RecoveryCodePage() {
 		<div className={styles.container}>
             <div className={styles.modalHeader}>
 				<Link to={'/auth/registration'}> <span>Новий пароль</span></Link>
+				<ICONS.ModalCloseButton onClick={() => {navigate('/')}} className={styles.modalCloseButton} />	
 			</div>
 			<form className={styles.modalBody} > {/* onSubmit={handleSubmit(onLoginSubmit)} */}
 				<div className={styles.modalFields}>

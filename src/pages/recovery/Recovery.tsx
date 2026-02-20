@@ -1,12 +1,13 @@
 import styles from "./recovery.module.css";
 import { ICONS, IMAGES } from "../../shared";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { RecoveryFormState } from "./recovery.types";
 
 export function RecoveryPage() {
 	const { register , handleSubmit, formState, setError } = useForm<RecoveryFormState>()
 
+	const navigate = useNavigate();
 
 	const emailError = formState.errors.email
     const rootError = formState.errors.root
@@ -15,6 +16,7 @@ export function RecoveryPage() {
 		<div className={styles.container}>
             <div className={styles.modalHeader}>
 				<Link to={'/auth/recovery'}> <span>Відновлення пароля</span></Link>
+				<ICONS.ModalCloseButton onClick={() => {navigate('/')}} className={styles.modalCloseButton} />
 			</div>
 			<form className={styles.modalBody} > {/* onSubmit={handleSubmit(onRecoverySubmit)} */}
 				<div className={styles.modalFields}>

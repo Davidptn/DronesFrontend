@@ -1,6 +1,6 @@
 import styles from "./login.module.css";
 import { ICONS, IMAGES } from "../../shared";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form"
 import { LoginFormState } from "./login.types";
 import { useState } from "react";
@@ -8,6 +8,8 @@ import { useState } from "react";
 export function LoginPage() {
 	const { register , handleSubmit, formState, setError } = useForm<LoginFormState>()
 	const [eye, setEye] = useState(false)
+	
+	const navigate = useNavigate();
 	// const [login, {isLoading, error}] = useLogin()
 
 	// async function onLoginSubmit(data: LoginFormState) {
@@ -36,6 +38,7 @@ export function LoginPage() {
 		<div className={styles.container}>
             <div className={styles.modalHeader}>
 				<Link to={'/auth/registration'}> <span>Авторизація /</span> Реєстрація</Link>
+				<ICONS.ModalCloseButton onClick={() => {navigate('/')}} className={styles.modalCloseButton} />
 			</div>
 			<form className={styles.modalBody} > {/* onSubmit={handleSubmit(onLoginSubmit)} */}
 				<div className={styles.modalFields}>

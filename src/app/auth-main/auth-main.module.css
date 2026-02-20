@@ -1,11 +1,11 @@
 
-main{
+.amain{
     position: relative;
     width: 100vw;
     height: fit-content;
     display: flex;
     flex-direction: column;
-    z-index: 1000;
+    z-index: 10000000000000000000000000000000000;
 }
 .heading{
     margin-top: 26.674vh;

@@ -4,6 +4,7 @@ import thirdNewDrone from "../assets/svg/thirdNewDrone.svg";
 import aboutUsFirst from "../assets/img/aboutUsFirst.jpg";
 import aboutUsSecond from "../assets/img/aboutUsSecond.jpg";
 import aboutUsThird from "../assets/img/aboutUsThird.jpg";
+
 export const IMAGES = {
     firstNewDrone,
     secondNewDrone,

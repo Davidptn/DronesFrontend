@@ -8,14 +8,15 @@ import { useState, useMemo } from 'react';
 import { Product } from "../../shared/types";
 
 
-export function CatalogPage(){
-    const [selectedCategory, setSelectedCategory] = useState<number | 'all'>('all')
-    const [searchValue, setSearchValue] = useState<string>("")
+export function CatalogPage() {
+    const [selectedCategory, setSelectedCategory] = useState<number | 'all'>('all');
+    const [searchValue, setSearchValue] = useState<string>("");
     const [page, setPage] = useState(1);
-    const {products, isLoading, error} = useGetProducts()
+    
+    const { products, isLoading, error } = useGetProducts();
 
     const ITEMS_PER_PAGE = 16;
-    
+
     const filteredProducts = useMemo(() => {
         if (!products) return [];
 
@@ -24,53 +25,55 @@ export function CatalogPage(){
         );
 
         if (selectedCategory !== 'all') {
-            result = result.filter(product => 
+            result = result.filter(product =>
                 product.categoryId === selectedCategory
             );
         }
 
-            return result;
-        }, [products, searchValue, selectedCategory]);
+        return result;
+    }, [products, searchValue, selectedCategory]);
 
-        if (isLoading) return <div>Loading.....</div>;
-        if (error) return <div>Error occured. {error}</div>;
-    
+    const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
 
-    
+    const productsLists = useMemo(() => {
+        const startIndex = (page - 1) * ITEMS_PER_PAGE;
+        const endIndex = startIndex + ITEMS_PER_PAGE;
+        return filteredProducts.slice(startIndex, endIndex);
+    }, [page, filteredProducts]);
 
-    if (isLoading) {
-        return <div>Loading.....</div>
-    }
-    if (error) {
-        return <div>Error occured. {error}</div>
-    }
+    useMemo(() => {
+        setPage(1);
+    }, [selectedCategory, searchValue]);
 
-    return(
+    if (isLoading) return <div>Loading.....</div>;
+    if (error) return <div>Error occured. {error}</div>;
+
+    return (
         <div className={styles.catalogPage}>
             <div className={styles.catalogPageHeading}>
-                <p className = {styles.catalogHeading}>КАТАЛОГ</p>
+                <p className={styles.catalogHeading}>КАТАЛОГ</p>
             </div>
 
-            <div className = {styles.catalogCategories}>
-                <SelectCategory selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} />
+            <div className={styles.catalogCategories}>
+                <SelectCategory 
+                    selectedCategory={selectedCategory} 
+                    setSelectedCategory={setSelectedCategory} 
+                />
             </div>
 
             <div className={styles.productList}>
-                {
-					isLoading ? <p>Products are loading, please wait</p> : <></>
-				}
-				{
-					error ? <p>Error when trying to get products. Please try again later</p> : <ProductList filteredProducts={filteredProducts} />
-				}
+                <ProductList filteredProducts={productsLists} />
             </div>
 
-            <div className = {styles.pagination}>
-                <Pagination 
-                    currentPage={page}
-                    totalPages={7}
-                    onPageChange={(newPage) => setPage(newPage)}
-                />
-            </div>
+            {totalPages > 1 && (
+                <div className={styles.pagination}>
+                    <Pagination 
+                        currentPage={page}
+                        totalPages={totalPages}
+                        onPageChange={(newPage) => setPage(newPage)}
+                    />
+                </div>
+            )}
         </div>
-    )
+    );
 }

@@ -33,6 +33,8 @@
     color: #0C122A;
 }
 .headerLogo{
+    display: flex;
+    flex-direction: row;
     width: 7.5vw;
     height: 2.467vh;
 }

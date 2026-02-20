@@ -9,6 +9,7 @@ import { ReactComponent as WhiteRightArrow } from "../assets/svg/whiteRightArrow
 import { ReactComponent as BigDronesFooter } from "../assets/svg/bigDronesFooter.svg";
 import { ReactComponent as EyeOn } from "../assets/svg/eyeon.svg";
 import { ReactComponent as EyeOff } from "../assets/svg/eyeoff.svg";
+import { ReactComponent as ModalCloseButton } from "../assets/svg/ModalCloseButton.svg";
 
 export const ICONS = {
 	HeaderLogo,
@@ -21,5 +22,6 @@ export const ICONS = {
 	WhiteRightArrow,
 	BigDronesFooter,
 	EyeOn,
-	EyeOff
+	EyeOff,
+	ModalCloseButton
 };

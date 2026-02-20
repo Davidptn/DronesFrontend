@@ -8,6 +8,7 @@
     background-color: #fff;
 }
 .modalHeader{
+    position: relative;
     display: flex;
     flex-direction: row;
     min-height: 7.050vh;
@@ -148,5 +149,15 @@
     position: absolute;
     left: 24.722vw;
     top: 4.23vh;
+    cursor: pointer;
+}
+.modalCloseButton{
+    width: fit-content;
+    height: fit-content;
+    position: absolute;
+    top: 0.94vh;
+    left: 27.986vw;
+    width: 2.222vw;
+    height: 3.760vh;
     cursor: pointer;
 }

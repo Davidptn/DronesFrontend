@@ -66,11 +66,15 @@ export function LoginPage() {
 						
 					</div>
 					<Link to={'/auth/recovery'} className={styles.modalForgotPassword}>Забули пароль?</Link>
+					
 					{rootError && <p className={styles.error}>{rootError.message}</p>}
 				</div>
-				<div className={styles.modalButtons} >
-					<Link to={"/"} className={styles.modalCancel}><span>СКАСУВАТИ</span></Link>
-					<button type="submit" className={styles.modalLogin}><span>УВІЙТИ</span></button>
+				<div className={styles.modalBottomButtons}>
+					<div className={styles.modalButtons} >
+						<Link to={"/"} className={styles.modalCancel}><span>СКАСУВАТИ</span></Link>
+						<button type="submit" className={styles.modalLogin}><span>УВІЙТИ</span></button>
+					</div>
+					<p>При вході або реєстрації, я підтверджую згоду <br/>з умовами <span>публічного договору</span></p>
 				</div>
 			</form>
         </div>

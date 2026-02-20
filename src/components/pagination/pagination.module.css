@@ -49,7 +49,7 @@
 }
 
 .active {
-    background-color: #E7E6E6 !important;
+    background-color: #E7E6E6 ;
     font-weight: 500;
 }
 
@@ -60,7 +60,7 @@
 
 
 .prevButton:hover, .nextButton:hover {
-    background-color: #eeeeee;
+    background-color: white;
 }
 
 

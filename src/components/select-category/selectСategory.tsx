@@ -3,7 +3,6 @@ import { useGetCategories } from "../../hooks";
 import { SelectCategoryProps } from "./select-category.types";
 import styles from './select-category.module.css';
 
-// Пишем как обычную функцию с типизацией пропсов — это современный стандарт
 export function SelectCategory({ selectedCategory, setSelectedCategory }: SelectCategoryProps) {
     const { categories, isLoading, error } = useGetCategories();
 
@@ -16,7 +15,7 @@ export function SelectCategory({ selectedCategory, setSelectedCategory }: Select
                 className={`${styles.categoryBtn} ${selectedCategory === 'all' ? styles.active : ''}`}
                 onClick={() => setSelectedCategory('all')}
             >
-                <span className={styles.allText}>Всі</span>
+                <p className={styles.allText}>Всі</p>
             </button>
 
             {categories.map((cat) => (

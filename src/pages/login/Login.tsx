@@ -77,7 +77,6 @@ export function LoginPage() {
 						<Link to={"/"} className={styles.modalCancel}><span>СКАСУВАТИ</span></Link>
 						<button type="submit" className={styles.modalLogin}><span>УВІЙТИ</span></button>
 					</div>
-					<p>При вході або реєстрації, я підтверджую згоду <br/>з умовами <span>публічного договору</span></p>
 				</div>
 			</form>
         </div>

@@ -37,12 +37,17 @@ export function useLogin(): UseLoginContract {
                 return {error: message}
             }
             const data: UserLoginResponse = await request.json()
-
+            console.log(data)
             if(data.success === true){
                 dispatch(setCredentials({token: data.data.jwt }))
             }
-
-            return data
+            if ('data' in data){
+                return data
+            } else{
+                console.log(data)
+                setError('Network error')
+                return {error: data.message}
+            }
         
         } catch (error) {
             console.error("ERROR:", error)

@@ -3,32 +3,33 @@ import { ICONS, IMAGES } from "../../shared";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form"
 import { LoginFormState } from "./login.types";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLogin } from "../../hooks/use-login";
 
 export function LoginPage() {
 	const { register , handleSubmit, formState, setError } = useForm<LoginFormState>()
 	const [eye, setEye] = useState(false)
 	
 	const navigate = useNavigate();
-	// const [login, {isLoading, error}] = useLogin()
+	const [login, {isLoading, error}] = useLogin()
 
-	// async function onLoginSubmit(data: LoginFormState) {
+	async function onLoginSubmit(data: LoginFormState) {
 
-    //     console.log("Form was submitted")
+        console.log("Form was submitted")
         
-	// 	const responseData = await login(data)
+		const responseData = await login(data)
         
-	// 	if ("error" in responseData && responseData.error) {
-    //     	setError('root', {message: error ?? "Server Errror"})
-    //     } else if ("token" in responseData) {
-    //         // setToken(responseData.token)
-    //         localStorage.setItem('token', responseData.token)
-    //     }
-    // }
-    // useEffect( () => {
-    //     if (!error) return
-    //     setError('root', {message: error})
-    // } , [error])
+		if ("error" in responseData && responseData.error) {
+        	setError('root', {message: error ?? "Server Errror"})
+        } else if ("data" in responseData) {
+			
+            localStorage.setItem('token', responseData.data.jwt)
+        }
+    }
+    useEffect( () => {
+        if (!error) return
+        setError('root', {message: error})
+    } , [error])
 
 	const emailError = formState.errors.email
     const passwordError = formState.errors.password
@@ -40,7 +41,7 @@ export function LoginPage() {
 				<Link to={'/auth/registration'}> <span>Авторизація /</span> Реєстрація</Link>
 				<ICONS.ModalCloseButton onClick={() => {navigate('/')}} className={styles.modalCloseButton} />
 			</div>
-			<form className={styles.modalBody} > {/* onSubmit={handleSubmit(onLoginSubmit)} */}
+			<form className={styles.modalBody} onSubmit={handleSubmit(onLoginSubmit)}> 
 				<div className={styles.modalFields}>
 
 					<div className={styles.modalField}>

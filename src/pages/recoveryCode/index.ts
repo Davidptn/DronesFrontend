@@ -1,1 +1,1 @@
-export { RecoveryCodePage } from './RecoveryCode'
+export { RecoveryCodePage } from "./RecoveryCode";

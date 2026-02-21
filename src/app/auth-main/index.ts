@@ -1,1 +1,1 @@
-export { AuthMain } from './AuthMain'
+export { AuthMain } from "./AuthMain";

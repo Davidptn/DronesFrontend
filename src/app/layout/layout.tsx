@@ -8,9 +8,9 @@ export function Layout() {
 		<>
 			<Header />
 			<Main>
-				<Outlet/>
+				<Outlet />
 			</Main>
-			<Footer/>
+			<Footer />
 		</>
 	);
 }

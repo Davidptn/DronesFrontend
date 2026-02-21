@@ -23,5 +23,5 @@ export const ICONS = {
 	BigDronesFooter,
 	EyeOn,
 	EyeOff,
-	ModalCloseButton
+	ModalCloseButton,
 };

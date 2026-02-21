@@ -1,1 +1,6 @@
-export type { UserLoginResponse , UserRegistrationResponse, UserErrorResponse, LoginCredentials } from './userResponses'
+export type {
+	UserLoginResponse,
+	UserRegistrationResponse,
+	UserErrorResponse,
+	LoginCredentials,
+} from "./userResponses";

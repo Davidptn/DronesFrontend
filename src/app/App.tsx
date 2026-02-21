@@ -4,9 +4,8 @@ import { store } from "./store/store";
 
 export function App() {
 	return (
-		<Provider store={store} >
+		<Provider store={store}>
 			<AppRoutes />
 		</Provider>
-	
 	);
 }

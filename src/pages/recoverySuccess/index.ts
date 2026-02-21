@@ -1,1 +1,1 @@
-export { RecoverySuccessPage } from './RecoverySuccess'
+export { RecoverySuccessPage } from "./RecoverySuccess";

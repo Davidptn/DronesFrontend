@@ -12,10 +12,10 @@ export interface UserLoginSuccessResponse {
 		jwt: string;
 	};
 }
-export type UserLoginResponse = UserErrorResponse | UserLoginSuccessResponse
-export type UserRegistrationResponse = UserErrorResponse | UserSuccessResponse
+export type UserLoginResponse = UserErrorResponse | UserLoginSuccessResponse;
+export type UserRegistrationResponse = UserErrorResponse | UserSuccessResponse;
 
 export interface LoginCredentials {
-    email: string,
-    password: string
+	email: string;
+	password: string;
 }

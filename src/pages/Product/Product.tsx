@@ -1,202 +1,91 @@
-import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import styles from './product.module.css';
-import { HREF } from '../../shared/api/config';
-import { isBlock } from 'typescript';
+import { useGetProduct } from '../../hooks/use-get-product';
 import { ICONS } from "../../shared";
-
-interface IDetail {
-  id: number;
-  characteristic: string;
-  description: string;
-  blockId: number;
-}
-
-interface IBlock {
-  id: number;
-  header: string;
-  description: string;
-  image: string | null;
-  productId: number;
-  techDetails: IDetail[];
-}
-
-interface IProduct {
-  id: number;
-  name: string;
-  price: number;
-  discount: number | null;
-  amount: number;
-  categoryId: number;
-  category: {
-    id: number;
-    title: string;
-    image: string;
-  };
-  blocks: IBlock[];
-}
+import { StandartBlock } from '../../components/productPage/standartBlock';
+import { CharacteristicBlock } from '../../components/productPage/characteristicBlock';
+import { VideoBlock } from '../../components/productPage/videoBlock';
+import { SimilarBlock } from '../../components/productPage/similarBlock'; // Импорт нового блока
+import styles from './product.module.css';
 
 export function ProductPage() {
     const { id } = useParams<{ id: string }>();
-    const [product,setProduct] = useState<IProduct | null>(null);
-    const [similar, setSimilar] = useState<IProduct[]>([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        if (!id) return;
-
-        const fetchData = async () => {
-            setLoading(true);
-            try {
-                const prodRes = await fetch(`${HREF}/products/${id}`);
-                const prodJson = await prodRes.json();
-                
-                if (prodJson.success) {
-                    setProduct(prodJson.data);
-                }
-                
-                const simRes = await fetch(`${HREF}/products`);
-                const simJson = await simRes.json();
-                
-                if (simJson.success) {
-                    const filteredSimilar = simJson.data
-                        .filter((p: IProduct) => p.id !== Number(id))
-                        .slice(0, 4);
-                    setSimilar(filteredSimilar);
-                }
-            } catch (e) {
-                console.error("Error fetching data:", e);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchData();
-        window.scrollTo(0, 0);
-    }, [id]);
+    const { product, loading, error } = useGetProduct(id);
 
     if (loading) return <div className={styles.loader}>Завантаження...</div>;
-    if (!product) return <div className={styles.error}>Товар не знайдено</div>;
+    if (error || !product) return <div className={styles.error}>Товар не знайдено</div>;
 
     const mainImage = product.blocks?.[0]?.image || "";
+    const currentPrice = product.discount ? product.price - product.discount : product.price;
 
     return (
         <div className={styles.container}>
-            <div className={styles.productCard}>
-                <div className={styles.priceInfo}>
-                    {mainImage && <img src={mainImage} alt={product.name} className={styles.priceCardImage} />}
-                    <div className={styles.priceValue}>
-                        <p className={styles.priceCardTitle}>{product.name}</p>
-                        <div className={styles.countedPrice}>
-                            <p className={product.discount ? styles.discountedPrice : styles.price}>
+            <div className={styles.priceCard}>
+                <div className={styles.pcTop}>
+                    {mainImage && <img src={mainImage} alt={product.name} className={styles.pcImg} />}
+                    <div className={styles.pcInfo}>
+                        <span className={styles.pcName}>{product.name}</span>
+                        <div className={styles.pcPrices}>
+                            <span className={`${styles.pcPrice} ${product.discount ? styles.crossed : ''}`}>
                                 {product.price.toLocaleString()} ₴
-                            </p>
+                            </span>
                             {product.discount && (
-                                <p className={styles.discount}>{product.price - product.discount} ₴</p>
+                                <span className={styles.pcDiscount}>
+                                    {currentPrice.toLocaleString()} ₴
+                                </span>
                             )}
                         </div>
                     </div>
                 </div>
-                <div className={styles.actions}>
-                    <ICONS.Cart />
-                    <button className={styles.buyButton}>Замовити</button>
+                <div className={styles.pcActions}>
+                    <button className={styles.pcCart} aria-label="Кошик">
+                        <ICONS.CartPriceCard className={styles.pcCartImg}/>
+                    </button>
+                    <button className={styles.pcBuy}>Замовити</button>
                 </div>
             </div>
 
             <section className={styles.hero}>
-                <h1 className={styles.title}>{product.name}</h1>
-                <p className={styles.subtitle}>
-                   Технології, що змінюють реальність. Обирай найкраще для найважливішого.
+                <h1 className={styles.heroTitle}>{product.name}</h1>
+                <p className={styles.heroSubtitle}>
+                    Технології, що змінюють реальність. Обирай найкраще для найважливішого.
                 </p>
-                <div className={styles.droneDisplay}>
-                    {mainImage && <img src={mainImage} alt={product.name} className={styles.mainImage} />}
+                <div className={styles.heroDrone}>
+                    {mainImage && <img src={mainImage} alt={product.name} />}
                 </div>
-                <div className={styles.heroEllipse}></div>
+                <div className={styles.heroEllipse} />
             </section>
 
-            <div className={styles.videoBlock}>
-                <div>
-                    <h1>ВОЛОДИТЕ КОЖНИМ КУТОМ</h1>
-                    <p>
-                        Представляємо висококласну систему з трьома камерами, де кожна об'єктив має свій перископ, створечний знімальний зображення - від ширококутних пейзажів до детальних телефото-знімків крупним планом. Усі три камери оснащені функцією Dual Native ISO Fusion, яка бездоганно поєднує перехідні високі і низькі значення ISO для захоплення приголомшливих деталей, навіть при номінальному освітленні. Деталей, яких ніколи не було видно досі, і динамічного традіційного рівнів.
-                    </p>
-                    <p>
-                        Крім того, ви можете розкрити свій творчий потенціал завдяки можливостям зйомки в форматі RAW з високою роздільною здатністю (до 5 кадрів), а також таким функціям, як «Вільний панорамний» та «Фокусування на об'єкті», які доступні на всіх камерах.
-                    </p>
-                </div>
-                <div className={styles.videoWrapper}>
-                    <iframe 
-                        src="https://www.youtube.com/embed/_yO0fliT0Q4" 
-                        title="Introducing DJI Mavic 3 Pro" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowFullScreen
-                    ></iframe>
-                </div>
-            </div>
+            <VideoBlock 
+                title="ВОЛОДІТЕ КОЖНИМ КУТОМ" 
+                description="Відчуйте повний контроль над польотом завдяки інноваційним системам стабілізації."
+                videoUrl="https://www.youtube.com/embed/_yO0fliT0Q4" 
+            />
 
             <div className={styles.contentBody}>
-                {product.blocks?.map((block) => {
-                    const isTechBlock = block.techDetails && block.techDetails.length > 0;
-
-                    if (isTechBlock) {
+                {product.blocks && product.blocks.length > 0 ? (
+                    product.blocks.map((block, index) => {
+                        const isTech = block.techDetails && block.techDetails.length > 0;
+                    
+                        if (isTech) {
+                            return <CharacteristicBlock key={block.id || index} block={block} />;
+                        }
+            
                         return (
-                            <section key={block.id} className={styles.techBlock}>
-                                <h2 className={styles.blockTitle}>{block.header}</h2>
-                                <p className={styles.blockDesc}>{block.description}</p>
-                                <div className={styles.techGrid}>
-                                    {block.techDetails.map((detail) => (
-                                        <div key={detail.id} className={styles.techItem}>
-                                            <h3 className={styles.techChar}>{detail.characteristic}</h3>
-                                            <span className={styles.techDesc}>{detail.description}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                                {block.image && (
-                                    <div className={styles.techImageWrapper}>
-                                        <img src={block.image} alt={block.header} className={styles.blockImage} />
-                                    </div>
-                                )}
-                            </section>
+                            <StandartBlock 
+                                key={block.id || index}
+                                header={block.header}
+                                description={block.description}
+                                image={block.image}
+                                isOdd={index % 2 === 0} 
+                            />
                         );
-                    }
-
-                    return (
-                        <section key={block.id} className={styles.featureBlock}>
-                            <div className={styles.featureText}>
-                                <h2>{block.header}</h2>
-                                <div dangerouslySetInnerHTML={{ __html: block.description }} />
-                            </div>
-                            {block.image && (
-                                <div className={styles.featureMedia}>
-                                    <img src={block.image} alt={block.header} />
-                                </div>
-                            )}
-                        </section>
-                    );
-                })}
+                    })
+                ) : (
+                    <p className={styles.errorMsg}>Опис товару наразі відсутній.</p>
+                )}
             </div>
 
-            <section className={styles.similarSection}>
-                {/* <h2 className={styles.similarTitle}>СХОЖІ ТОВАРИ</h2>
-                <div className={styles.similarGrid}>
-                    {similar.map(item => (
-                        <div key={item.id} className={styles.itemCard}>
-                            <img 
-                                src={item.blocks?.[0]?.image || ""} 
-                                alt={item.name} 
-                                className={styles.cardImage} 
-                            />
-                            <div className={styles.cardInfo}>
-                                <h4>{item.name}</h4>
-                                <div className={styles.cardFooter}>
-                                    <span>{item.price.toLocaleString()} ₴</span>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-                <button className={styles.viewAllBtn}>ДИВИТИСЬ ВСІ</button> */}
-            </section>
+            <SimilarBlock currentId={id} />
         </div>
     );
 }

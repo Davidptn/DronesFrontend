@@ -1,350 +1,430 @@
+@font-face {
+  font-family: 'GT Walsheim Pro';
+  src: local('GT Walsheim Pro');
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+body { 
+  font-family: 'GT Walsheim Pro', sans-serif; 
+  background: #fff; 
+  overflow-x: hidden; 
+}
+
 .container {
-    width: 100%;
-    min-height: 100vh;
-    font-family: 'Inter', sans-serif;
-    background-color: #ffffff;
-    overflow-x: hidden;
-}
-
-.hero {
-    top: 0px;
-    position: relative;
-    position: absolute;
-    width: 100%;
-    height: 100vh;
-    background-color: #CDD5DD; 
-    padding-top: 20vh; 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    z-index: 1;
-}
-
-.title {
-    top: 10vh;
-    font-size: 4.2vw;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.1vw;
-    color: #ffffff;
-    line-height: 1.1;
-}
-
-.subtitle {
-    font-size: 0.9vw;
-    max-width: 35vw;
-    color: #4b5563;
-    margin-bottom: -10vh;
-    line-height: 1.5;
-    font-weight: 500;
-}
-
-.droneDisplay {
-    position: relative;
-    width: 50vw;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 5; 
-}
-
-.mainImage {
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+  width: 100%;
 }
 
 .priceCard {
-    position: absolute;
-    right: -20vw;
-    top: 40%;
-    background: white;
-    padding: 1vw 1.2vw;
-    border-radius: 0.8vw;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6vw;
-    min-width: 12vw;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  position: fixed;
+  z-index: 9999;
+  right: 3.89vw;
+  bottom: 11.52vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.11vw 0.97vw;
+  gap: 1.11vw;
+  background: #fff;
+  box-shadow: 0 0.694vw 1.042vw -0.208vw rgba(0,0,0,0.12), 0 0.278vw 0.417vw -0.139vw rgba(0,0,0,0.06);
+  border-radius: 0.694vw;
+  min-width: 16.2vw;
 }
 
-.priceInfo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.8vw;
-    color: #9ca3af;
-    font-weight: 600;
+.pcTop {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.83vw;
+  width: 100%;
 }
 
-.priceValue h1 {
-    font-weight: 500;
-    color: #1a1a1a;
-    padding: 0.7vw;
-    font-size: 1vw;
+.pcImg {
+  width: 4.2vw;
+  height: 3.47vw;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
-.buyButton {
-    background-color: #0f172a;
-    color: white;
-    border: none;
-    padding: 0.8vh 0;
-    border-radius: 2vw;
-    font-size: 0.75vw;
-    cursor: pointer;
-    font-weight: 700;
-    text-transform: uppercase;
+.pcInfo { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 0.42vw; 
 }
 
-.heroEllipse {
-    position: absolute;
-    top: 65.27vh;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 123.12vw;
-    height: 50vh;
-    background-color: #ffffff;
-    border-radius: 50% / 100% 100% 0 0;
-    z-index: 2;
+.pcName {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-weight: 600;
+  font-size: 0.78vw;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #0A122C;
+  white-space: nowrap;
 }
 
-.contentBody {
-    position: relative;
-    padding-top: 105vh;
-    z-index: 3;
+.pcPrices { 
+  display: flex; 
+  gap: 0.56vw; 
+  align-items: baseline; 
 }
 
-.featureBlock {
-    margin-bottom: 12vh;
-    padding: 0 10vw;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+.pcPrice {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-weight: 500;
+  font-size: 0.97vw;
+  line-height: 1.11vw;
+  color: #0A122C;
 }
 
-.featureText h2 {
-    font-size: 2.5vw;
-    text-transform: uppercase;
-    margin-bottom: 2vh;
-    color: #1a1a1a;
-    font-weight: 800;
+.pcPrice.crossed { 
+  text-decoration: line-through; 
+  opacity: 0.5; 
 }
 
-.featureText p {
-    font-size: 1vw;
-    color: #4b5563;
-    max-width: 55vw;
-    margin: 0 auto 4vh;
-    line-height: 1.6;
+.pcDiscount {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-weight: 600;
+  font-size: 0.97vw;
+  color: #C61600;
 }
 
-.featureMedia {
-    width: 70vw;
-    border-radius: 1.5vw;
-    overflow: hidden;
-    background: #000;
+.pcActions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.83vw;
+  width: 100%;
 }
 
-.techBlock {
-    margin: 10vh auto;
-    max-width: 80vw;
-    text-align: center;
+.pcCart {
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  width: 2.5vw; 
+  height: 2.5vw;
+  border: 1.5px solid #0A122C;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
 }
 
-.techGrid {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 6vh;
+.pcCartImg {
+  width: 0.83vw;
+  height: 0.92vw;
 }
 
-.techItem {
-    flex: 1;
+.pcCart:hover { 
+  background: #f3f4f6; 
 }
 
-.techChar {
-    font-size: 2.2vw;
-    font-weight: 800;
-    color: #1a1a1a;
-    margin-bottom: 1vh;
+.pcBuy {
+  flex: 1;
+  background: #0A122C;
+  color: #fff;
+  border: none;
+  padding: 0.8369vw 0;
+  border-radius: 2vw;
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 0.72vw;
+  gap: 1.11vw;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
-.techDesc {
-    font-size: 0.75vw;
-    font-weight: 700;
-    color: #9ca3af;
-    text-transform: uppercase;
+.pcBuy:hover { 
+  background: #1e2d5a; 
 }
 
-.similarSection {
-    padding: 10vh 5vw;
-    background-color: #ffffff;
-}
-
-.similarTitle {
-    font-size: 4vw;
-    color: #f3f4f6;
-    text-transform: uppercase;
-    margin-bottom: -2vh;
-    font-weight: 900;
-    text-align: center;
-}
-
-.similarGrid {
-    display: flex;
-    justify-content: center;
-    gap: 2vw;
-}
-
-.productCard {
-    position: fixed;
-    z-index: 999999;
-    left: 81.11vw;
-    bottom: 11.52vh;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1.11vw 0.97vw;
-    gap: 1.666vw;
-    background: #FFFFFF;
-    background: color(display-p3 1.000 1.000 1.000);
-    box-shadow: 0vw 0.694vw 1.042vw -0.208vw rgba(0, 0, 0, 0.1), 0vw 0.278vw 0.417vw -0.139vw rgba(0, 0, 0, 0.05);
-    box-shadow: 0vw 0.694vw 1.042vw -0.208vw color(display-p3 0 0 0 / 0.1), 0vw 0.278vw 0.417vw -0.139vw color(display-p3 0 0 0 / 0.05);
-    border-radius: 0.694vw;
-}
-
-.priceInfo {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    padding: 0;
-    gap: 0.56vw;  
-    width: 14.17vw;
-    height: 3.47vw;
-    flex: none;
-    order: 0;
-    align-self: stretch;
-    flex-grow: 0;
-}
-
-.priceValue {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0;
-    gap: 1.11vw;
-    width: 10.14vw;
-    height: 3.33vw;
-    flex: none;
-    order: 1;
-    flex-grow: 1;
-}
-
-.priceValue p {
-    width: 7.01vw;          
-    height: 1.11vw;        
-    font-family: 'GT Walsheim Pro';
-    font-style: normal;
-    font-weight: 500;
-    font-size: 0.97vw;      
-    line-height: 1.11vw;   
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: #0A122C;
-    color: color(display-p3 0.047 0.071 0.165);
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-}
-
-.countedPrice {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    padding: 0;
-    width: 10.14vw;
-    height: 1.11vw;
-    flex: none;
-    order: 1;
-    align-self: stretch;
-    flex-grow: 0;
-}
-
-.price {
-    font-family: 'GT Walsheim Pro';
-    font-style: normal;
-    font-weight: 500;
-    font-size: 0.97vw;
-    line-height: 1.11vw;
-    color: #0A122C;
-    color: color(display-p3 0.047 0.071 0.165);
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-}
-
-.discount {
-    width: 3.89vw;
-    height: 1.11vw;
-    font-family: 'GT Walsheim Pro';
-    font-style: normal;
-    font-weight: 500;
-    font-size: 0.97vw;
-    line-height: 1.11vw;
-    color: #C61600;
-    color: color(display-p3 0.714 0.176 0.067);
-    flex: none;
-    order: 1;
-    flex-grow: 0;
-}
-
-.discountedPrice {
-    font-family: 'GT Walsheim Pro';
-    font-style: normal;
-    font-weight: 500;
-    font-size: 0.97vw;
-    line-height: 1.11vw;
-    text-decoration: line-through;
-    color: #0A122C;
-    color: color(display-p3 0.047 0.071 0.165);
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-}
-
-.priceCardImage {
-    width: 4vw;
-}
-
-.videoBlock {
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: #CDD5DD;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0px;
-  gap: 4.86vw;
-  width: 100vw;
+  justify-content: flex-start;
+  padding-top: 18vh;
+  text-align: center;
+  overflow: hidden;
+}
+
+.heroTitle {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 4.2vw;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+  line-height: 1.1;
+  z-index: 3;
+}
+
+.heroSubtitle {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 0.9vw;
+  max-width: 34vw;
+  color: #4b5563;
+  margin-top: 1.5vh;
+  margin-bottom: 0;
+  line-height: 1.6;
+  font-weight: 500;
+  z-index: 3;
+}
+
+.heroDrone {
+  position: relative;
+  width: 50vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  margin-top: -2vh;
+}
+
+.heroDrone img {
+  width: 60vw;
+  left: calc(50% - 60vw / 2 - 0.0181vw);
+  bottom: -14.72vw;
   height: auto;
-  max-width: 1440px;
+  filter: drop-shadow(0 24px 40px rgba(0,0,0,0.13));
+}
+
+.heroEllipse {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130vw;
+  height: 28vh;
+  background: #fff;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  z-index: 2;
+}
+
+.videoBlock {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4vh;
+  padding: 10vh 10vw 8vh;
+  background: #fff;
   margin: 0 auto;
+  width: 100%;
 }
 
 .videoText {
   text-align: center;
-  max-width: 80%;
+  max-width: 72vw;
+}
+
+.videoText h1 {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 2.8vw;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0A122C;
+  margin-bottom: 2.5vh;
+}
+
+.videoText p {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 0.9vw;
+  font-weight: 400;
+  color: #4b5563;
+  line-height: 1.7;
+  max-width: 58vw;
+  margin: 0 auto 1.6vh;
 }
 
 .videoWrapper {
   position: relative;
-  width: 100%;
-  padding-bottom: calc(851 / 1440 * 100%);
+  width: 70vw;
+  padding-bottom: calc(851 / 1440 * 70vw);
   overflow: hidden;
+  border-radius: 1.2vw;
+  background: #000;
+  box-shadow: 0 2vw 4vw rgba(0,0,0,0.18);
 }
 
 .videoWrapper iframe {
   position: absolute;
-  top: 0;
+  top: 0; 
   left: 0;
-  width: 100%;
+  width: 100%; 
   height: 100%;
+  border: none;
 }
+
+.contentBody {
+  position: relative;
+  z-index: 3;
+  background: #fff;
+}
+
+.featureBlock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5vw;
+  padding: 10vh 2.7778vw;
+  background: #fff;
+}
+
+.featureBlock.odd { 
+  flex-direction: row; 
+}
+
+.featureBlock.even { 
+  flex-direction: row-reverse; 
+}
+
+.featureText {
+  flex: 1;
+  max-width: 42%;
+}
+
+.featureText h2 {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 1.9vw;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0A122C;
+  margin-bottom: 2.5vh;
+  line-height: 1.2;
+}
+
+.featureText div {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 0.88vw;
+  color: #4b5563;
+  line-height: 1.75;
+  
+}
+
+.featureText div p { 
+  margin-bottom: 1.2vh; 
+  font-weight: 400;
+}
+
+.featureMedia {
+  flex: 1;
+  max-width: 48%;
+  border-radius: 1vw;
+  overflow: hidden;
+}
+
+.featureMedia img {
+  width: 46.39vw;
+  object-fit: cover;
+  display: block;
+  border-radius: 1vw;
+}
+
+.techBlock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 10vh 8vw;
+  background: #fff;
+  text-align: center;
+}
+
+.techBlock h2 {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 1.9vw;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0A122C;
+  margin-bottom: 1.5vh;
+}
+
+.techBlock .blockDesc {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 0.88vw;
+  font-weight: 400;
+  color: #6b7280;
+  max-width: 50vw;
+  margin: 0 auto 6vh;
+  line-height: 1.7;
+}
+
+.techGrid {
+  display: flex;
+  justify-content: center;
+  width: 70vw;
+  gap: 4vw;
+  margin-bottom: 6vh;
+}
+
+.techItem { 
+  flex: 1;
+  gap: 1.6667vw
+}
+
+.techChar {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 2.6vw;
+  font-weight: 700;
+  color: #6b7280;
+  margin-bottom: 0.8vh;
+  line-height: 1;
+}
+
+.techDesc {
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 0.72vw;
+  font-weight: 400;
+  color: #0C122A;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.techImgWrapper {
+  display: flex;
+  margin-top: 4vh;
+  border-radius: 1vw;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.techImgWrapper img {
+  width: 100%;
+  width: 70vw;
+  object-fit: cover;
+  display: block;
+}
+
+.loader, .errorMsg {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'GT Walsheim Pro', sans-serif;
+  font-size: 1.2vw;
+  color: #9ca3af;
+}
+
+.crossed {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.odd {}
+.even {}

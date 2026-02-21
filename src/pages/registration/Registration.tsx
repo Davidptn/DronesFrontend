@@ -2,8 +2,10 @@ import styles from "./registration.module.css";
 import { ICONS, IMAGES } from "../../shared";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RegistrationFormState } from "./registration.types";
+import { useRegister } from "../../hooks";
+import { RegisterFields } from "../../hooks/use-registration";
 
 export function RegistrationPage() {
 	const navigate = useNavigate();
@@ -11,25 +13,10 @@ export function RegistrationPage() {
 		useForm<RegistrationFormState>();
 	const [eye, setEye] = useState(false);
 	const [eye2, setEye2] = useState(false);
-	// const [login, {isLoading, error}] = useLogin()
-
-	// async function onLoginSubmit(data: LoginFormState) {
-
-	//     console.log("Form was submitted")
-
-	// 	const responseData = await login(data)
-
-	// 	if ("error" in responseData && responseData.error) {
-	//     	setError('root', {message: error ?? "Server Errror"})
-	//     } else if ("token" in responseData) {
-	//         // setToken(responseData.token)
-	//         localStorage.setItem('token', responseData.token)
-	//     }
-	// }
-	// useEffect( () => {
-	//     if (!error) return
-	//     setError('root', {message: error})
-	// } , [error])
+	const { registerUser, isLoading } = useRegister();
+	const onSubmit = (data: RegisterFields) => {
+		registerUser(data, setError);
+	};
 
 	const emailError = formState.errors.email;
 	const passwordError = formState.errors.password;
@@ -48,9 +35,7 @@ export function RegistrationPage() {
 					className={styles.modalCloseButton}
 				/>
 			</div>
-			<form className={styles.modalBody}>
-				{" "}
-				{/* onSubmit={handleSubmit(onLoginSubmit)} */}
+			<form className={styles.modalBody} onSubmit={handleSubmit(onSubmit)}>
 				<div className={styles.modalFields}>
 					<div className={styles.modalField}>
 						<label>Ім'я</label>

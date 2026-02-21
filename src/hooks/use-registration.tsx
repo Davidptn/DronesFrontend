@@ -7,7 +7,7 @@ export interface RegisterFields {
 	name: string;
 	email: string;
 	password: string;
-	confirmPassword: string;
+	passwordConfirmation: string;
 }
 export interface ApiError {
 	success: boolean;

@@ -24,6 +24,7 @@ export function LoginPage() {
 		} else if ("data" in responseData) {
 			localStorage.setItem("token", responseData.data.jwt);
 		}
+		
 	}
 	useEffect(() => {
 		if (!error) return;

@@ -7,6 +7,7 @@ import {
 } from "../shared/api/responces";
 import { useAppDispatch } from "../app/store/store";
 import { setCredentials } from "../app/store/slices/userSlice";
+import { useNavigate } from "react-router-dom";
 
 type LoginRequestFunction = (
 	credentials: LoginCredentials,
@@ -20,6 +21,7 @@ type UseLoginContract = [
 export function useLogin(): UseLoginContract {
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [error, setError] = useState<string | null>(null);
+    const navigator = useNavigate()
 	const dispatch = useAppDispatch();
 
 	const login: LoginRequestFunction = async (credentials) => {
@@ -44,6 +46,7 @@ export function useLogin(): UseLoginContract {
 			const data: UserLoginResponse = await request.json();
 			console.log(data);
 			if (data.success === true) {
+                navigator('/')
 				dispatch(setCredentials({ token: data.data.jwt }));
 			}
 			if ("data" in data) {

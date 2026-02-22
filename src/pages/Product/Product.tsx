@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useParams, Route } from 'react-router-dom';
 import { useGetProduct } from '../../hooks/use-get-product';
 import { ICONS } from "../../shared";
 import { StandartBlock } from '../../components/productPage/standartBlock';
@@ -13,6 +13,9 @@ export function ProductPage() {
 
     if (loading) return <div className={styles.loader}>Завантаження...</div>;
     if (error || !product) return <div className={styles.error}>Товар не знайдено</div>;
+
+    const contentBlocks = product.blocks?.filter(block => !(block.techDetails && block.techDetails.length > 0)) || [];
+    const techBlocks = product.blocks?.filter(block => block.techDetails && block.techDetails.length > 0) || [];
 
     const mainImage = product.blocks?.[0]?.image || "";
     const currentPrice = product.discount ? product.price - product.discount : product.price;
@@ -47,41 +50,43 @@ export function ProductPage() {
             <section className={styles.hero}>
                 <h1 className={styles.heroTitle}>{product.name}</h1>
                 <p className={styles.heroSubtitle}>
-                    Технології, що змінюють реальність. Обирай найкраще для найважливішого.
+                    
                 </p>
                 <div className={styles.heroDrone}>
                     {mainImage && <img src={mainImage} alt={product.name} />}
                 </div>
                 <div className={styles.heroEllipse} />
             </section>
-
-            <VideoBlock 
-                title="ВОЛОДІТЕ КОЖНИМ КУТОМ" 
-                description="Відчуйте повний контроль над польотом завдяки інноваційним системам стабілізації."
-                videoUrl="https://www.youtube.com/embed/_yO0fliT0Q4" 
-            />
-
             <div className={styles.contentBody}>
                 {product.blocks && product.blocks.length > 0 ? (
-                    product.blocks.map((block, index) => {
-                        const isTech = block.techDetails && block.techDetails.length > 0;
-                    
-                        if (isTech) {
-                            return <CharacteristicBlock key={block.id || index} block={block} />;
-                        }
-            
-                        return (
-                            <StandartBlock 
-                                key={block.id || index}
-                                header={block.header}
-                                description={block.description}
-                                image={block.image}
-                                isOdd={index % 2 === 0} 
-                            />
-                        );
-                    })
+                    <>
+                        {contentBlocks.map((block, index) => {
+                            if (block.image.includes('youtube.com')) {
+                                return (
+                                    <VideoBlock 
+                                        key={block.id || index}
+                                        title={block.header} 
+                                        description={block.description}
+                                        videoUrl={block.image} 
+                                    />
+                                );
+                            }
+                            return (
+                                <StandartBlock 
+                                    key={block.id || index}
+                                    header={block.header}
+                                    description={block.description}
+                                    image={block.image}
+                                    isOdd={index % 2 === 0} 
+                                />
+                            );
+                        })}
+                        {techBlocks.map((block, index) => (
+                            <CharacteristicBlock key={block.id || `tech-${index}`} block={block} />
+                        ))}
+                    </>
                 ) : (
-                    <p className={styles.errorMsg}>Опис товару наразі відсутній.</p>
+                    <Route path='*'/>
                 )}
             </div>
 

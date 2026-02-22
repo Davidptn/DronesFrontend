@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./layout";
 import { AuthLayout } from "./auth-layout";
-import { AboutUsPage, HomePage, LoginPage, NotFoundPage, RecoveryCodePage, RecoveryPage, RecoverySuccessPage, RegistrationPage, RegistrationSuccess } from "../pages";
+import { AboutUsPage, HomePage, LoginPage, NotFoundPage, RecoveryCodePage, RecoveryPage, RecoverySuccessPage, RegistrationPage, RegistrationSuccess, ContactsPage } from "../pages";
 import { ScrollToTop } from "./scrollToTop";
 
 export function AppRoutes() {
@@ -20,6 +20,7 @@ export function AppRoutes() {
 				<Route path="/" element={<Layout />}>
 					<Route path="" element={<HomePage />} />
 					<Route path="about" element={<AboutUsPage />} />
+					<Route path="contacts" element={<ContactsPage />} />
 					<Route path="*" element={<NotFoundPage/>} />
 				</Route>
 			</Routes>

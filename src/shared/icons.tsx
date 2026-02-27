@@ -10,6 +10,13 @@ import { ReactComponent as BigDronesFooter } from "../assets/svg/bigDronesFooter
 import { ReactComponent as EyeOn } from "../assets/svg/eyeon.svg";
 import { ReactComponent as EyeOff } from "../assets/svg/eyeoff.svg";
 import { ReactComponent as ModalCloseButton } from "../assets/svg/ModalCloseButton.svg";
+import { ReactComponent as calendar } from "../assets/svg/calendar.svg";
+import { ReactComponent as email } from "../assets/svg/email.svg";
+import { ReactComponent as facebook } from "../assets/svg/facebook.svg";
+import { ReactComponent as location } from "../assets/svg/location.svg";
+import { ReactComponent as phone } from "../assets/svg/phone.svg";
+import { ReactComponent as telegram } from "../assets/svg/telegram.svg";
+import { ReactComponent as instagram } from "../assets/svg/instagram.svg";
 
 export const ICONS = {
 	HeaderLogo,
@@ -24,4 +31,11 @@ export const ICONS = {
 	EyeOn,
 	EyeOff,
 	ModalCloseButton,
+	calendar,
+	facebook,
+	email,
+	location,
+	phone,
+	telegram,
+	instagram
 };

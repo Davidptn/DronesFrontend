@@ -1,16 +1,12 @@
 import { Category } from "../Categories/Category";
 
 export interface Product {
-    id: number,
-    discount: number | null;
-    name: string;
-    price: number;
+    id: number;
+    discount?: number;
+    name:  string;
     amount: number;
-    categoryId: number;
-    category: {
-        id: number,
-        title: string,
-        image: string
-    };
-    imageUrl: string
+    price: number;
+    category: Category;
+    name_trigrams: string;
+    image: string;
 }

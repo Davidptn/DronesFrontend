@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ICONS, IMAGES } from '../../shared'
 import styles from './catalog.module.css'
-import { ProductList, SelectCategory } from '../../components'
+import { ProductList, SelectCategory } from '../../components/index'
 import { Pagination } from "../../components/pagination";
 import { useGetProducts } from '../../hooks'
 import { useState, useMemo } from 'react';
@@ -26,7 +26,7 @@ export function CatalogPage() {
 
         if (selectedCategory !== 'all') {
             result = result.filter(product =>
-                product.categoryId === selectedCategory
+                product.category.id === selectedCategory
             );
         }
 

@@ -3,39 +3,43 @@ import { ICONS, IMAGES } from '../../shared'
 import styles from './home.module.css'
 import { ProductList } from '../../components'
 import { useGetProducts } from '../../hooks'
-import { useEffect, useMemo } from 'react'
+import { useEffect } from 'react'
 
 export function HomePage() {
 	const { products, isLoading, error } = useGetProducts();
-
-	const latestProducts = useMemo(() => {
-    return products ? products.slice(0, 4) : [];
-	}, [products]);
 	
 	console.log(products)
 	
 	return (
-	<>
-		<div className={styles.heading}>
-			<p className={styles.headingText}>ТЕХНОЛОГІЇ</p>
-			<p className={styles.headingText}>ЯКІ ЗМІНЮЮТЬ РЕАЛЬНІСТЬ</p>
-		</div>
-		<ICONS.BigDrone className={styles.BigDrone} />
-		<div className={styles.toCatalog}>
-			<span>Передові технології в одному місці.<br/> Обирай найкраще для найважливішого.</span>
-			<Link to='/catalog'>ДО КАТАЛОГУ</Link>
-		</div>
-		<div className={styles.whiteEllipse}/>
-		<div className={styles.whiteSpace}/>
-		<div className={styles.aboutUsBlock}>
-			<h3>ПРО НАС</h3>
-			<span>Ми — команда, що об'єднує технології та надійність.<br/> Пропонуємо дрони й тепловізори, перевірені у найскладніших умовах.<br/> Обираємо тільки те, чому довіряємо самі.</span>
-			<Link to='/about'>
-				<p>ЧИТАТИ БІЛЬШЕ</p>
-				<ICONS.RightArrow/>
-			</Link>
-		</div>
-		<h3 className={styles.newOnSite} >НОВЕ НА САЙТІ</h3>
+		<>
+			<div className={styles.heading}>
+				<p className={styles.headingText}>ТЕХНОЛОГІЇ</p>
+				<p className={styles.headingText}>ЯКІ ЗМІНЮЮТЬ РЕАЛЬНІСТЬ</p>
+			</div>
+			<ICONS.BigDrone className={styles.BigDrone} />
+			<div className={styles.toCatalog}>
+				<span>
+					Передові технології в одному місці.
+					<br /> Обирай найкраще для найважливішого.
+				</span>
+				<Link to="/catalog">ДО КАТАЛОГУ</Link>
+			</div>
+			<div className={styles.whiteEllipse} />
+			<div className={styles.whiteSpace} />
+			<div className={styles.aboutUsBlock}>
+				<h3>ПРО НАС</h3>
+				<span>
+					Ми — команда, що об'єднує технології та надійність.
+					<br /> Пропонуємо дрони й тепловізори, перевірені у
+					найскладніших умовах.
+					<br /> Обираємо тільки те, чому довіряємо самі.
+				</span>
+				<Link to="/about">
+					<p>ЧИТАТИ БІЛЬШЕ</p>
+					<ICONS.RightArrow />
+				</Link>
+			</div>
+			<h3 className={styles.newOnSite}>НОВЕ НА САЙТІ</h3>
 
 		<img className={styles.firstNewCardImage} src={IMAGES.firstNewDrone} alt="first image of new" />
 		<div className={styles.firstNewCard}>
@@ -120,7 +124,7 @@ export function HomePage() {
 					isLoading ? <p>Products are loading, please wait</p> : <></>
 				}
 				{
-					error ? <p>Error when trying to get products. Please try again later</p> : <ProductList filteredProducts={latestProducts} />
+					error ? <p>Error when trying to get products. Please try again later</p> : <ProductList filteredProducts={products} />
 				}
 			</div>
 			<Link className={styles.toCatalogButton} to='/catalog' >

@@ -1,1 +1,1 @@
-export { RegistrationSuccess } from './RegistrationSuccess'
+export { RegistrationSuccess } from "./RegistrationSuccess";

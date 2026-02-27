@@ -1,6 +1,6 @@
 export interface TechDetail {
-  id: number;
-  characteristic: string;
-  description: string;
-  blockId: number;
+	id: number;
+	characteristic: string;
+	description: string;
+	blockId: number;
 }

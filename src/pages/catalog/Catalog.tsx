@@ -4,25 +4,28 @@ import styles from './catalog.module.css'
 import { ProductList, SelectCategory } from '../../components/index'
 import { Pagination } from "../../components/pagination";
 import { useGetProducts } from '../../hooks'
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Product } from "../../shared/types";
-
 
 export function CatalogPage() {
     const [selectedCategory, setSelectedCategory] = useState<number | 'all'>('all');
     const [searchValue, setSearchValue] = useState<string>("");
     const [page, setPage] = useState(1);
     
-    const { products, isLoading, error } = useGetProducts();
-
     const ITEMS_PER_PAGE = 16;
+
+    const { products, isLoading, error } = useGetProducts();
 
     const filteredProducts = useMemo(() => {
         if (!products) return [];
 
-        let result = products.filter(product =>
-            product.name.toLowerCase().includes(searchValue.toLowerCase())
-        );
+        let result = products;
+
+        if (searchValue) {
+            result = result.filter(product =>
+                product.name.toLowerCase().includes(searchValue.toLowerCase())
+            );
+        }
 
         if (selectedCategory !== 'all') {
             result = result.filter(product =>
@@ -33,20 +36,20 @@ export function CatalogPage() {
         return result;
     }, [products, searchValue, selectedCategory]);
 
-    const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+    const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
 
-    const productsLists = useMemo(() => {
-        const startIndex = (page - 1) * ITEMS_PER_PAGE;
-        const endIndex = startIndex + ITEMS_PER_PAGE;
-        return filteredProducts.slice(startIndex, endIndex);
+    const currentTableData = useMemo(() => {
+        const firstPageIndex = (page - 1) * ITEMS_PER_PAGE;
+        const lastPageIndex = firstPageIndex + ITEMS_PER_PAGE;
+        return filteredProducts.slice(firstPageIndex, lastPageIndex);
     }, [page, filteredProducts]);
 
-    useMemo(() => {
+    useEffect(() => {
         setPage(1);
     }, [selectedCategory, searchValue]);
 
-    if (isLoading) return <div>Loading.....</div>;
-    if (error) return <div>Error occured. {error}</div>;
+    if (isLoading) return <div>Loading...</div>;
+    if (error) return <div>Error: {error}</div>;
 
     return (
         <div className={styles.catalogPage}>
@@ -62,7 +65,7 @@ export function CatalogPage() {
             </div>
 
             <div className={styles.productList}>
-                <ProductList filteredProducts={productsLists} />
+                <ProductList filteredProducts={currentTableData} />
             </div>
 
             {totalPages > 1 && (
@@ -70,7 +73,7 @@ export function CatalogPage() {
                     <Pagination 
                         currentPage={page}
                         totalPages={totalPages}
-                        onPageChange={(newPage) => setPage(newPage)}
+                        onPageChange={(p) => setPage(p)}
                     />
                 </div>
             )}

@@ -3,12 +3,14 @@ import { ICONS, IMAGES } from '../../shared'
 import styles from './home.module.css'
 import { ProductList } from '../../components'
 import { useGetProducts } from '../../hooks'
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 
 export function HomePage() {
-	const { products, isLoading, error } = useGetProducts();
-	
-	console.log(products)
+const { products, isLoading, error } = useGetProducts();
+    
+    const homeProducts = useMemo(() => {
+        return products ? products.slice(0, 4) : [];
+    }, [products]);
 	
 	return (
 		<>
@@ -124,7 +126,7 @@ export function HomePage() {
 					isLoading ? <p>Products are loading, please wait</p> : <></>
 				}
 				{
-					error ? <p>Error when trying to get products. Please try again later</p> : <ProductList filteredProducts={products} />
+					error ? <p>Error when trying to get products. Please try again later</p> : <ProductList filteredProducts={homeProducts} />
 				}
 			</div>
 			<Link className={styles.toCatalogButton} to='/catalog' >

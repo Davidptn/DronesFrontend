@@ -55,7 +55,7 @@
 
 
 .regularPrice, .oldPrice {
-    font-size: 1vw;
+    font-size: 1vw !important;
     color: #0C122A;
     font-weight: 400;
     text-decoration: none;

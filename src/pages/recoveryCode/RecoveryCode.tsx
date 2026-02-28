@@ -3,7 +3,8 @@ import { ICONS, IMAGES } from "../../shared";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { RecoveryCodeFormState } from "./recovery-code.types";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useRecoveryCode } from "../../hooks";
 
 export function RecoveryCodePage() {
 	const { register, handleSubmit, formState, setError } =
@@ -11,8 +12,23 @@ export function RecoveryCodePage() {
 
 	const navigate = useNavigate();
 
+	const { code } = useParams(); 
+	
+	console.log(code)
+
 	const [fEye, setfEye] = useState(false);
 	const [sEye, setsEye] = useState(false);
+	
+	let { send } = useRecoveryCode()
+
+
+	async function onRecoveryCodeSubmit(code: string, password: string) {
+		console.log("Form was submitted");
+
+		const responseData = await send(+code, password);
+		console.log(responseData)
+		
+	}
 
 	const passwordError = formState.errors.password;
 	const passwordConfirmationError = formState.errors.passwordConfirmation;

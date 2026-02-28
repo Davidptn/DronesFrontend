@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { RecoveryFormState } from "./recovery.types";
 import { useEffect } from "react";
+import { useRecovery } from "../../hooks";
 
 export function RecoveryPage() {
 	const { register, handleSubmit, formState, setError } =
@@ -11,24 +12,18 @@ export function RecoveryPage() {
 
 	const navigate = useNavigate();
 
-	const [recovery, { isLoading, error }] = useRecovery();
+	const {send} = useRecovery();
 	
 	async function onRecoverySubmit(data: RecoveryFormState) {
 		console.log("Form was submitted");
 
-		const responseData = await recovery(data);
+		const responseData = await send(data.email);
 
-		if ("error" in responseData && responseData.error) {
-			setError("root", { message: error ?? "Server Errror" });
-		} else if ("data" in responseData) {
-			console.log("success")
+		if (responseData) {
+			setError("root", { message: "Повідомлення на пошту успішно відправлено." });
 		}
 		
 	}
-	useEffect(() => {
-		if (!error) return;
-		setError("root", { message: error });
-	}, [error]);
 
 	const emailError = formState.errors.email;
 	const rootError = formState.errors.root;

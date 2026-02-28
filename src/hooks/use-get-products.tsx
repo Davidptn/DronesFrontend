@@ -44,6 +44,7 @@ export function useGetProducts(): UseGetProductsContract {
 				if (data.success) {
 					setProducts(data.data.products);
 				} else {
+					console.log(data.message)
 					setError(data.message);
 					setError(data.message);
 				}

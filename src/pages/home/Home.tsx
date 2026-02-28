@@ -10,8 +10,12 @@ export function HomePage() {
 	const { products, isLoading, error } = useGetProducts();
 	// const { newProducts, newIsLoading, newError } = useGetProductSuggestions();
 	console.log(products);
+	console.log(products)
 
+	if (!products || products.length === 0) return null;
 
+	const [first_new, second_new, last_new] = products.slice(0, 3);
+	console.log(first_new.image)
 	return (
 		<>
 			<div className={styles.heading}>
@@ -45,7 +49,7 @@ export function HomePage() {
 
 			<img
 				className={styles.firstNewCardImage}
-				src={IMAGES.firstNewDrone}
+				src={first_new.image}
 				alt="first image of new"
 			/>
 			<div className={styles.firstNewCard}>
@@ -53,17 +57,16 @@ export function HomePage() {
 					<div className={styles.firstNewCardContent}>
 						<div className={styles.firstNewCardTextBlock}>
 							<p className={styles.firstNewCardTextTitle}>
-								DJI Mini 4K
+								{first_new.name}
 							</p>
 							<span className={styles.firstNewCardTextDesc}>
-								Easy-To-Use Mini Camera Drone
 							</span>
 						</div>
 						<div className={styles.firstNewCardToBuyBlock}>
 							<p className={styles.firstNewCardToBuyPrice}>
-								from to $299
+								from to ${first_new.price}
 							</p>
-							<Link to="/products/1">
+							<Link to={`/products/${first_new.id}`}>
 								<p>КУПИТИ</p>
 								<ICONS.WhiteRightArrow></ICONS.WhiteRightArrow>
 							</Link>
@@ -74,7 +77,7 @@ export function HomePage() {
 
 			<img
 				className={styles.secondNewCardImage}
-				src={IMAGES.secondNewDrone}
+				src={second_new.image}
 				alt="second image of new"
 			/>
 			<div className={styles.secondNewCard}>
@@ -82,17 +85,16 @@ export function HomePage() {
 					<div className={styles.secondNewCardContent}>
 						<div className={styles.secondNewCardTextBlock}>
 							<p className={styles.secondNewCardTextTitle}>
-								DJI Mini 4K
+								{second_new.name}
 							</p>
 							<span className={styles.secondNewCardTextDesc}>
-								Easy-To-Use Mini Camera Drone
 							</span>
 						</div>
 						<div className={styles.secondNewCardToBuyBlock}>
 							<p className={styles.secondNewCardToBuyPrice}>
-								from to $299
+								from to ${second_new.price}
 							</p>
-							<Link to="/products/2">
+							<Link to={`/products/${second_new.id}`}>
 								<p>КУПИТИ</p>
 								<ICONS.WhiteRightArrow></ICONS.WhiteRightArrow>
 							</Link>
@@ -103,7 +105,7 @@ export function HomePage() {
 
 			<img
 				className={styles.thirdNewCardImage}
-				src={IMAGES.thirdNewDrone}
+				src={last_new.image}
 				alt="third image of new"
 			/>
 			<div className={styles.thirdNewCard}>
@@ -111,17 +113,16 @@ export function HomePage() {
 					<div className={styles.thirdNewCardContent}>
 						<div className={styles.thirdNewCardTextBlock}>
 							<p className={styles.thirdNewCardTextTitle}>
-								DJI Mini 4Pro
+								{last_new.name}
 							</p>
 							<span className={styles.thirdNewCardTextDesc}>
-								Easy-To-Use Mini Camera Drone
 							</span>
 						</div>
 						<div className={styles.thirdNewCardToBuyBlock}>
 							<p className={styles.thirdNewCardToBuyPrice}>
-								from to $299
+								from to ${last_new.price}
 							</p>
-							<Link to="/products/3">
+							<Link to={`/products/${last_new.id}`}>
 								<p>КУПИТИ</p>
 								<ICONS.WhiteRightArrow></ICONS.WhiteRightArrow>
 							</Link>

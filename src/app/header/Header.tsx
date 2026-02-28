@@ -1,8 +1,11 @@
 import styles from "./header.module.css";
 import { ICONS } from "../../shared";
 import { Link } from "react-router-dom";
+import { useSelector } from 'react-redux';
+import { RootState } from "../store/store";
 
 export function Header() {
+ 	const isAuthenticated = useSelector((state:RootState) => state.user.isAuthenticated);
 	return (
 		<header className={styles.header}>
 			<div className={styles.headerLinks}>
@@ -32,7 +35,7 @@ export function Header() {
 						className={styles.headerProfileCartIconHover}
 					/>
 				</Link>
-				<Link className={styles.headerProfileProfile} to="/profile">
+				<Link className={styles.headerProfileProfile} to={isAuthenticated ? '/profile' : '/auth/login'}>
 					<ICONS.Profile
 						className={styles.headerProfileProfileIcon}
 					/>

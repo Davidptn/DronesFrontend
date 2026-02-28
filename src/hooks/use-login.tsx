@@ -50,7 +50,7 @@ export function useLogin(): UseLoginContract {
 				dispatch(setCredentials({ token: data.data.jwt }));
 			}
 			if ("data" in data) {
-				return data;
+				return data;	
 			} else {
 				console.log(data);
 				setError("Network error");

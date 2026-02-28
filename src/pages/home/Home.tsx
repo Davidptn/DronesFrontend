@@ -4,11 +4,13 @@ import styles from "./home.module.css";
 import { ProductList } from "../../components";
 import { useGetProducts } from "../../hooks";
 import { useEffect } from "react";
+import { useGetProductSuggestions } from "../../hooks/use-get-similar";
 
 export function HomePage() {
 	const { products, isLoading, error } = useGetProducts();
-
+	// const { newProducts, newIsLoading, newError } = useGetProductSuggestions();
 	console.log(products);
+
 
 	return (
 		<>

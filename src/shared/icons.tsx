@@ -12,6 +12,9 @@ import { ReactComponent as EyeOff } from "../assets/svg/eyeoff.svg";
 import { ReactComponent as ModalCloseButton } from "../assets/svg/ModalCloseButton.svg";
 import { ReactComponent as PrevPageIcon} from "../assets/svg/prevPagePagButton.svg";
 import { ReactComponent as NextPageIcon} from "../assets/svg/nextPagePagButton.svg";
+import { ReactComponent as Trash } from "../assets/svg/Trash.svg";
+import { ReactComponent as blackCart } from "../assets/svg/blackCart.svg";
+
 
 export const ICONS = {
 	HeaderLogo,
@@ -27,5 +30,7 @@ export const ICONS = {
 	EyeOff,
 	ModalCloseButton,
 	PrevPageIcon,
-	NextPageIcon
+	NextPageIcon,
+	Trash,
+	blackCart,
 };

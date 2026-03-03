@@ -16,6 +16,33 @@
 .catalogProduct:hover {
     box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.05);
     transform: translateY(-3px);
+    background-color: #F4F4F4;
+}
+
+.cartButton{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5vw;
+    height: 2.5vw;
+    border: 0.25vh solid #0C122A;
+    border-radius: 100%;
+    border-color: #0C122A;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    position: absolute;
+    right: 1.5vw;
+    bottom: 4vh;
+    cursor: pointer;
+}
+
+.cartButton > svg{
+    width: 1vw;
+    height: 1vw;
+}
+
+.catalogProduct:hover .cartButton {
+    opacity: 1;
 }
 
 .catalogProduct > img {
@@ -54,12 +81,29 @@
 }
 
 
-.regularPrice, .oldPrice {
-    font-size: 1vw !important;
+.currentPrice{
+    font-size: 2vh;
+    color: #B62D11;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.oldPrice {
+    font-size: 2vh;
     color: #0C122A;
     font-weight: 400;
     text-decoration: none;
 }
+
+
+.normalPrice{
+    font-size: 2vh;
+    color: #0C122A;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+
 
 .oldPrice {
     text-decoration: line-through;

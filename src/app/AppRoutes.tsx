@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Layout } from "./layout";
+import { Layout, ModalCart } from "./layout";
 import { AboutUsPage, HomePage, LoginPage, NotFoundPage, RecoveryCodePage, RecoveryPage, RecoverySuccessPage, RegistrationPage, RegistrationSuccess, CatalogPage } from "../pages";
 import { ScrollToTop } from "./scrollToTop";
 import { AuthLayout } from "./auth-layout";

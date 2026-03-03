@@ -2,9 +2,14 @@ import styles from "./header.module.css";
 import { ICONS } from "../../shared";
 import { Link } from "react-router-dom";
 
-export function Header() {
-	return (
-		<header className={styles.header}>
+
+interface HeaderProps {
+    onCartOpen: (e: React.MouseEvent) => void;
+}
+
+export function Header({ onCartOpen }: HeaderProps) {
+    return (
+        <header className={styles.header}>
 			<div className={styles.headerLinks}>
 				{
 					<Link to="/catalog" className={styles.headerLink}>
@@ -22,25 +27,25 @@ export function Header() {
 					</Link>
 				}
 			</div>
-			<Link to="/">
-				<ICONS.HeaderLogo className={styles.headerLogo} />
-			</Link>
-			<div className={styles.headerProfile}>
-				<Link className={styles.headerProfileCart} to="/cart">
+            <Link to="/">
+                <ICONS.HeaderLogo className={styles.headerLogo} />
+            </Link>
+
+            <div className={styles.headerProfile}>
+                <div 
+					className={styles.headerProfileCart} 
+					onClick={(e) => onCartOpen(e)}
+					style={{ cursor: 'pointer' }}
+				>
 					<ICONS.Cart className={styles.headerProfileCartIcon} />
-					<ICONS.CartOnHover
-						className={styles.headerProfileCartIconHover}
-					/>
-				</Link>
-				<Link className={styles.headerProfileProfile} to="/profile">
-					<ICONS.Profile
-						className={styles.headerProfileProfileIcon}
-					/>
-					<ICONS.ProfileOnHover
-						className={styles.headerProfileProfileIconHover}
-					/>
-				</Link>
-			</div>
-		</header>
-	);
+					<ICONS.CartOnHover className={styles.headerProfileCartIconHover} />
+				</div>
+
+                <Link className={styles.headerProfileProfile} to="/profile">
+                    <ICONS.Profile className={styles.headerProfileProfileIcon} />
+                    <ICONS.ProfileOnHover className={styles.headerProfileProfileIconHover} />
+                </Link>
+            </div>
+        </header>
+    );
 }

@@ -22,7 +22,7 @@
 	width: 18.44vw;
 	height: 31.203vh;
 	z-index: 2;
-    transform: translate(25% 50%);
+    transform: translateX(-50%) translateY(-50%);
 }
 .secondNewCard {
 	display: flex;

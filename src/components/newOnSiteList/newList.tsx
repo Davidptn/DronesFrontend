@@ -7,7 +7,7 @@ import { useGetProductSuggestions } from "../../hooks/use-get-suggestions";
 
 export function NewList() {
 	const { suggestions, error, isLoading } = useGetProductSuggestions({
-		popular: true,
+		isNew: true,
 		limit: 3,
 	});
     console.log({ suggestions, error, isLoading })

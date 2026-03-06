@@ -4,10 +4,14 @@ import { Link } from "react-router-dom";
 import { useSelector } from 'react-redux';
 import { RootState } from "../store/store";
 
-export function Header() {
+interface HeaderProps {
+	onCartOpen: (e: React.MouseEvent) => void;
+}
+export function Header({ onCartOpen }: HeaderProps) {
  	const isAuthenticated = useSelector((state:RootState) => state.user.isAuthenticated);
-	return (
-		<header className={styles.header}>
+
+    return (
+        <header className={styles.header}>
 			<div className={styles.headerLinks}>
 				{
 					<Link to="/catalog" className={styles.headerLink}>
@@ -25,16 +29,21 @@ export function Header() {
 					</Link>
 				}
 			</div>
-			<Link to="/">
-				<ICONS.HeaderLogo className={styles.headerLogo} />
-			</Link>
-			<div className={styles.headerProfile}>
-				<Link className={styles.headerProfileCart} to="/cart">
+            <Link to="/">
+                <ICONS.HeaderLogo className={styles.headerLogo} />
+            </Link>
+
+            <div className={styles.headerProfile}>
+                <div 
+					className={styles.headerProfileCart} 
+					onClick={(e) => onCartOpen(e)}
+					style={{ cursor: 'pointer' }}
+				>
 					<ICONS.Cart className={styles.headerProfileCartIcon} />
 					<ICONS.CartOnHover
 						className={styles.headerProfileCartIconHover}
 					/>
-				</Link>
+				</div>
 				<Link className={styles.headerProfileProfile} to={isAuthenticated ? '/profile' : '/auth/login'}>
 					<ICONS.Profile
 						className={styles.headerProfileProfileIcon}
@@ -46,4 +55,5 @@ export function Header() {
 			</div>
 		</header>
 	);
+
 }

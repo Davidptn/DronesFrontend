@@ -10,3 +10,5 @@ export { RecoverySuccessPage } from './recoverySuccess'
 export { ContactsPage } from './contacts'
 export { ProductPage } from './Product'
 export { CheckoutPage } from './checkout'
+export { CatalogPage } from './catalog'
+

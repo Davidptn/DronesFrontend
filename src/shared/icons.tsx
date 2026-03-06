@@ -21,6 +21,12 @@ import { ReactComponent as instagram } from "../assets/svg/instagram.svg";
 
 import { ReactComponent as CartPriceCard } from "../assets/svg/cartPriceCard.svg";
 
+import { ReactComponent as PrevPageIcon} from "../assets/svg/prevPagePagButton.svg";
+import { ReactComponent as NextPageIcon} from "../assets/svg/nextPagePagButton.svg";
+import { ReactComponent as Trash } from "../assets/svg/Trash.svg";
+import { ReactComponent as blackCart } from "../assets/svg/blackCart.svg";
+
+
 
 export const ICONS = {
 	HeaderLogo,
@@ -42,5 +48,9 @@ export const ICONS = {
 	phone,
 	telegram,
 	instagram,
-	CartPriceCard
+	CartPriceCard,
+	PrevPageIcon,
+	NextPageIcon,
+	Trash,
+	blackCart,
 };

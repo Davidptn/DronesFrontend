@@ -1,16 +1,28 @@
+import { useState } from "react";
 import { Outlet } from "react-router-dom";
-import { Footer } from "../footer";
-import { Header } from "../header";
-import { AuthMain } from "../auth-main";
+import { Header } from "../header/Header";
+import { Modal } from "../../shared/ui/Modal/modal";
+import { ModalCart } from "../layout/modalCart/modalCart";
+import { Main } from "../main/Main";
 
 export function AuthLayout() {
-	return (
-		<>
-			<Header />
-			<AuthMain>
-				<Outlet />
-			</AuthMain>
-			<Footer />
-		</>
-	);
+    const [isCartOpen, setIsCartOpen] = useState(false);
+	const toggleCart = (e: React.MouseEvent) => {
+		e.stopPropagation();
+		setIsCartOpen(prev => !prev);
+	};
+
+    return (
+        <>
+            <Header onCartOpen={(e) => setIsCartOpen(!isCartOpen)} />
+            
+            <Main>
+                <Outlet />
+            </Main>
+
+            <Modal isOpen={isCartOpen} onClose={() => setIsCartOpen(false)}>
+                <ModalCart />
+            </Modal>
+        </>
+    );
 }

@@ -1,21 +1,22 @@
-import { Link } from "react-router-dom";
-import { ICONS, IMAGES } from "../../shared";
-import styles from "./home.module.css";
-import { ProductList } from "../../components";
-import { useGetProducts } from "../../hooks";
-import { useEffect } from "react";
 import { useGetProductSuggestions } from "../../hooks/use-get-similar";
-
+import { Link } from 'react-router-dom'
+import { ICONS, IMAGES } from '../../shared'
+import styles from './home.module.css'
+import { ProductList } from '../../components'
+import { useGetProducts } from '../../hooks'
+import { useEffect, useMemo } from 'react'
+	
 export function HomePage() {
 	const { products, isLoading, error } = useGetProducts();
-	// const { newProducts, newIsLoading, newError } = useGetProductSuggestions();
-	console.log(products);
-	console.log(products)
-
+	
+    const homeProducts = useMemo(() => {
+		return products ? products.slice(0, 4) : [];
+    }, [products]);
+	
 	if (!products || products.length === 0) return null;
-
+	
 	const [first_new, second_new, last_new] = products.slice(0, 3);
-	console.log(first_new.image)
+		
 	return (
 		<>
 			<div className={styles.heading}>
@@ -46,7 +47,6 @@ export function HomePage() {
 				</Link>
 			</div>
 			<h3 className={styles.newOnSite}>НОВЕ НА САЙТІ</h3>
-
 			<img
 				className={styles.firstNewCardImage}
 				src={first_new.image}
@@ -130,28 +130,98 @@ export function HomePage() {
 					</div>
 				</div>
 			</div>
-			<div className={styles.CatalogBlock}>
-				<h3>КАТАЛОГ</h3>
-				<div className={styles.catalogProducts}>
-					{isLoading ? (
-						<p>Products are loading, please wait</p>
-					) : (
-						<></>
-					)}
-					{error ? (
-						<p>
-							Error when trying to get products. Please try again
-							later
+		<img className={styles.firstNewCardImage} src={IMAGES.firstNewDrone} alt="first image of new" />
+		<div className={styles.firstNewCard}>
+			<div className={styles.gradientOfFirstNewCard}>
+				<div className={styles.firstNewCardContent}>
+					<div className={styles.firstNewCardTextBlock}>
+						<p className={styles.firstNewCardTextTitle}>
+							DJI Mini 4K
+
 						</p>
-					) : (
-						<ProductList filteredProducts={products} />
-					)}
+						<span className={styles.firstNewCardTextDesc} >
+							Easy-To-Use Mini Camera Drone
+						</span>
+					</div>
+					<div className={styles.firstNewCardToBuyBlock}>
+						<p className={styles.firstNewCardToBuyPrice}>
+							from to $299
+						</p>
+						<Link to='/products/1'>
+							<p>КУПИТИ</p>
+							<ICONS.WhiteRightArrow></ICONS.WhiteRightArrow>
+						</Link>
+					</div>
 				</div>
-				<Link className={styles.toCatalogButton} to="/catalog">
-					<p>ДИВИТИСЬ ВСІ</p>
-					<ICONS.WhiteRightArrow />
-				</Link>
 			</div>
-		</>
-	);
+		</div>
+		
+		<img className={styles.secondNewCardImage} src={IMAGES.secondNewDrone} alt="second image of new" />
+		<div className={styles.secondNewCard}>
+			<div className={styles.gradientOfSecondNewCard}>
+				<div className={styles.secondNewCardContent}>
+					<div className={styles.secondNewCardTextBlock}>
+						<p className={styles.secondNewCardTextTitle}>
+							DJI Mini 4K
+						</p>
+						<span className={styles.secondNewCardTextDesc} >
+							Easy-To-Use Mini Camera Drone
+						</span>
+					</div>
+					<div className={styles.secondNewCardToBuyBlock}>
+						<p className={styles.secondNewCardToBuyPrice}>
+							from to $299
+						</p>
+						<Link to='/products/2'>
+							<p>КУПИТИ</p>
+							<ICONS.WhiteRightArrow></ICONS.WhiteRightArrow>
+						</Link>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<img className={styles.thirdNewCardImage} src={IMAGES.thirdNewDrone} alt="third image of new" />
+		<div className={styles.thirdNewCard}>
+			<div className={styles.gradientOfThirdNewCard}>
+				<div className={styles.thirdNewCardContent}>
+					<div className={styles.thirdNewCardTextBlock}>
+						<p className={styles.thirdNewCardTextTitle}>
+							DJI Mini 4Pro
+						</p>
+						<span className={styles.thirdNewCardTextDesc} >
+							Easy-To-Use Mini Camera Drone
+						</span>
+					</div>
+					<div className={styles.thirdNewCardToBuyBlock}>
+						<p className={styles.thirdNewCardToBuyPrice}>
+							from to $299
+						</p>
+						<Link to='/products/3'>
+							<p>КУПИТИ</p>
+							<ICONS.WhiteRightArrow></ICONS.WhiteRightArrow>
+						</Link>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div className={styles.CatalogBlock}>
+			<h3>
+				КАТАЛОГ
+			</h3>
+			<div className={styles.catalogProducts}>
+				{
+					isLoading ? <p>Products are loading, please wait</p> : <></>
+				}
+				{
+					error ? <p>Error when trying to get products. Please try again later</p> : <ProductList filteredProducts={homeProducts} />
+				}
+			</div>
+			<Link className={styles.toCatalogButton} to='/catalog' >
+				<p>ДИВИТИСЬ ВСІ</p>
+				<ICONS.WhiteRightArrow/>
+			</Link>
+		</div>
+	</>
+	)
 }

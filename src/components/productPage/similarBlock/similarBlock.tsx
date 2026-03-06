@@ -1,5 +1,5 @@
 import React from 'react';
-import { useGetProductSuggestions } from '../../../hooks/use-get-similar';
+import { useGetProductSuggestions } from '../../../hooks/use-get-suggestions';
 import styles from './similar-block.module.css';
 import { SimilarBlockProps } from './similar-block.types';
 

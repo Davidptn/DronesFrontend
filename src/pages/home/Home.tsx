@@ -1,4 +1,4 @@
-import { useGetProductSuggestions } from "../../hooks/use-get-similar";
+import { useGetProductSuggestions } from "../../hooks/use-get-suggestions";
 import { Link } from 'react-router-dom'
 import { ICONS, IMAGES } from '../../shared'
 import styles from './home.module.css'

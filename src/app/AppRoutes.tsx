@@ -12,7 +12,8 @@ import {
 	RegistrationPage,
 	RegistrationSuccess,
 	ContactsPage,
-	ProductPage
+	ProductPage,
+	CheckoutPage
 } from "../pages";
 
 import { ScrollToTop } from "./scrollToTop";
@@ -40,12 +41,12 @@ export function AppRoutes() {
 					/>
 				</Route>
 				<Route path="/" element={<Layout />}>
-				
 					<Route path="" element={<HomePage />} />
 					<Route path="about" element={<AboutUsPage />} />
+					<Route path="checkout" element={<CheckoutPage />} />
 					<Route path="contacts" element={<ContactsPage />} />
-					<Route path="*" element={<NotFoundPage/>} />
 					 <Route path="products/:id" element={<ProductPage />} />
+					<Route path="*" element={<NotFoundPage/>} />
 				</Route>
 			</Routes>
 		</BrowserRouter>

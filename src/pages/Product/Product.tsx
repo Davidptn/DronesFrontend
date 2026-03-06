@@ -1,4 +1,4 @@
-import { useParams, Route } from 'react-router-dom';
+import { useParams, Route, Link } from 'react-router-dom';
 import { useGetProduct } from '../../hooks/use-get-product';
 import { ICONS } from "../../shared";
 import { StandartBlock } from '../../components/productPage/standartBlock';
@@ -86,7 +86,7 @@ export function ProductPage() {
                         ))}
                     </>
                 ) : (
-                    <Route path='*'/>
+                    <Link to=''/>
                 )}
             </div>
 

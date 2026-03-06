@@ -1,0 +1,26 @@
+.CardContainer{
+    position: relative;
+	width: 30.347vw;
+    height: 64.747vh;
+    display: flex;
+    flex-direction: column;
+}
+.firstNewCard {
+	display: flex;
+	flex-direction: column;
+	justify-content: end;
+	width: 30.347vw;
+	height: 51.351vh;
+	border-radius: 1.175vh;
+	background-image: url("../../assets/svg/firstCardBackground.svg");
+	background-size: cover;
+}
+.firstNewCardImage {
+	position: absolute;
+    top: 0;
+    left: 50%;
+	width: 18.44vw;
+	height: 31.203vh;
+	z-index: 2;
+    transform: translate(25% 50%);
+}

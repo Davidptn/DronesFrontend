@@ -49,13 +49,18 @@ export function ModalCart() {
                 </>
             ) : (
                 <div className={styles.emptyCartContainer}>
-                    <p className={styles.emptyCartText}>
-                        Ваш кошик порожній.<br/>
-                        Почніть вибирати товари, щоб вони з’явилися тут
-                    </p>
-                    <button className={styles.continueButton}>
-                        ПРОДОВЖИТИ ПОКУПКИ
-                    </button>
+                    <div className={styles.emptyCartP}>                     
+                        <p className={styles.emptyCartText}>
+                            Ваш кошик порожній.<br/>
+                            Почніть вибирати товари, щоб вони з’явилися тут
+                        </p>
+                    </div>
+
+                    <div className={styles.buttonWrapper}>
+                        <button className={styles.continueButton}>
+                            ПРОДОВЖИТИ ПОКУПКИ
+                        </button>
+                    </div>
                 </div>
             )}
         </div>

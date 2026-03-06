@@ -5,26 +5,28 @@ import { Product } from "../../shared/types";
 import { NewCard } from "../newOnSiteCard";
 import { useGetProductSuggestions } from "../../hooks/use-get-suggestions";
 
-export function newList() {
-	const { suggestions, error } = useGetProductSuggestions({
+export function NewList() {
+	const { suggestions, error, isLoading } = useGetProductSuggestions({
 		popular: true,
 		limit: 3,
 	});
+    console.log({ suggestions, error, isLoading })
 	return (
 		<div className={styles.newList}>
 			{error && (
 				<p className={styles.error}>
-					Помилка при спробі оновити нові продукти
+					Помилка при спробі оновити нові про
 				</p>
 			)}
 			{!error &&
-				suggestions.map((product) => (
+				suggestions.map((product, index) => (
 					<NewCard
 						key={product.id}
 						id={product.id}
 						title={product.name}
 						imagee={product.image}
 						price={product.price}
+                        type={index}
 					/>
 				))}
 		</div>

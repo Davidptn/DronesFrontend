@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from "../store/store";
 
 interface HeaderProps {
-	onCartOpen: (e: React.MouseEvent) => void;
+	onCartOpen?: (e: React.MouseEvent) => void;
 }
 export function Header({ onCartOpen }: HeaderProps) {
  	const isAuthenticated = useSelector((state:RootState) => state.user.isAuthenticated);
@@ -36,7 +36,7 @@ export function Header({ onCartOpen }: HeaderProps) {
             <div className={styles.headerProfile}>
                 <div 
 					className={styles.headerProfileCart} 
-					onClick={(e) => onCartOpen(e)}
+					{...(onCartOpen ? { onClick: (e) => onCartOpen(e) } : {})}
 					style={{ cursor: 'pointer' }}
 				>
 					<ICONS.Cart className={styles.headerProfileCartIcon} />

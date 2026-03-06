@@ -1,2 +1,2 @@
-export { newList } from "./newList";
+export { NewList } from "./newList";
 

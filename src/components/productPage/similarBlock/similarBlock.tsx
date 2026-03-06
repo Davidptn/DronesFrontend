@@ -4,7 +4,7 @@ import styles from './similar-block.module.css';
 import { SimilarBlockProps } from './similar-block.types';
 
 export const SimilarBlock: React.FC<SimilarBlockProps> = ({ currentId }) => {
-    const { suggestions, error } = useGetProductSuggestions(currentId);
+    const { suggestions, error } = useGetProductSuggestions({sameAs: currentId ? Number(currentId) : undefined });
 
     if (error) {
         return (

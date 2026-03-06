@@ -37,7 +37,7 @@ export function useGetProductSuggestions({
 				if (sameAs !== undefined) params.set("sameAs", String(sameAs));
 
 				const response = await fetch(
-					`${process.env.HREF}/products/suggestions?${params.toString()}`,
+					`${HREF}/products/suggestions?${params.toString()}`,
 				);
 
 				if (!response.ok) {
